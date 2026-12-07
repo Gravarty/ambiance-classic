@@ -2941,7 +2941,8 @@ window.csd > .titlebar:not(headerbar) {
     margin: 0;
 
     min-width: 20px;
-    min-height: 20px;
+    min-height: 18px;
+    padding-top: 2px;
     background-size: 20px 20px;
     background-image: -gtk-scaled(url("assets/windowbutton.png"),
                                   url("assets/windowbutton@2.png"),
