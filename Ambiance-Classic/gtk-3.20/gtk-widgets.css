@@ -1140,7 +1140,14 @@ toolbar headerbar menu,
 .primary-toolbar button menu,
 headerbar button menu,
 menu {
-    background-image: none;
+    /* 11.04 Murrine menustyle=2: lighter glow (bg*1.14) at the top that fades into
+       the menu colour; vertical profile of the cairo blur, as linear gradient */
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 1.12)),
+                                     color-stop (0.2, shade (@dark_bg_color, 1.16)),
+                                     color-stop (0.45, shade (@dark_bg_color, 1.19)),
+                                     color-stop (0.7, shade (@dark_bg_color, 1.11)),
+                                     to (shade (@dark_bg_color, 1.08)));
     background-color: shade (@dark_bg_color, 1.08);
     border-bottom-color: @panel_darker_color;
     border-left-color: shade (@dark_bg_color, 0.8);
