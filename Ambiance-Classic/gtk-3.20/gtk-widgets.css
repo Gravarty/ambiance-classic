@@ -2568,7 +2568,7 @@ spinbutton.horizontal button:nth-child(last):backdrop:hover,
 spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 7px 7px 0;
     border-width: 0;
-    margin-right: 3px;
+    margin-right: 4px;
 }
 
 spinbutton.horizontal entry,
@@ -4511,4 +4511,19 @@ notebook:focus tab:checked label {
 
 notebook tab:not(:checked) label {
     color: #6c6b6b;
+}
+
+/* 11.04: deaktivierte Texte heller */
+entry:disabled {
+    color: #c5c1bd;
+}
+
+button:disabled label,
+combobox:disabled button label,
+combobox:disabled cellview {
+    color: #ada9a5;
+}
+
+combobox arrow:disabled {
+    opacity: 0.45;
 }
