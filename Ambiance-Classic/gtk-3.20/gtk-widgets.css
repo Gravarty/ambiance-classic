@@ -703,8 +703,8 @@ list row.has-open-popup:selected:backdrop {
  *******************/
 
 check, radio {
-    min-height: 14px;
-    min-width: 14px;
+    min-height: 18px;
+    min-width: 18px;
 }
 
 checkbutton check:not(only-child):not(last-child),
@@ -840,9 +840,8 @@ GdMainIconView.content-view {
  * entry *
  *********/
 entry {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@base_color, 0.96)),
-                                     to (@base_color));
+    background-image: none;
+    background-color: @base_color;
     padding: 5px 7px;
 
     color: @text_color;
@@ -855,9 +854,8 @@ entry.flat, entry.flat:focus {
 }
 
 entry:backdrop {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (mix (shade (@base_color, 0.96), @bg_color, 0.5)),
-                                     to (mix (@base_color, @bg_color, 0.5)));
+    background-image: none;
+    background-color: mix (@base_color, @bg_color, 0.5);
     color: @backdrop_text_color;
 }
 
@@ -867,7 +865,7 @@ entry:selected:focus {
 }
 
 entry:disabled {
-    background-color: #f5f5f5;
+    background-color: #eceae9;
     background-image: none;
 
     color: mix (@text_color, @base_color, 0.4);
