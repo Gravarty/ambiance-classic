@@ -15,7 +15,6 @@
 
 .background:backdrop {
     color: @backdrop_fg_color;
-    box-shadow: inset -1px 0 shade (@bg_color, 0.94);
 }
 
 assistant .sidebar .highlight {
