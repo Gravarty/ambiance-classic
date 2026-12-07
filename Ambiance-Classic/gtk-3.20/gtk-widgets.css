@@ -4361,6 +4361,15 @@ toolbar button:focus:not(:disabled):not(:active):not(:checked) {
     box-shadow: none;
 }
 
+toolbar button:disabled, toolbar button:disabled:backdrop {
+    border-image: none;
+    border-color: transparent;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
 toolbar button:hover:not(:disabled) {
     border-image: none;
     background-image: linear-gradient(to bottom, #ffffff 0%, #fcfcfc 38%, #f5f4f3 65%, #f0efee 85%, #f2f1f0 100%);
