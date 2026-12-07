@@ -4598,6 +4598,15 @@ spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 2px 2px 0;
 }
 
+/* Combobox ohne Eingabefeld: Randbreite in allen Zustaenden gleich (.linked button setzt sonst 0 links/rechts,
+   dann wird der Button beim Oeffnen des Menues 2px schmaler und alles rechts davon rutscht) */
+combobox box.horizontal.linked button.combo:not(.x):not(.y),
+combobox box.horizontal.linked button.combo:not(.x):not(.y):hover,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):checked,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):focus {
+    border-width: 1px;
+}
+
 /* Combobox mit Eingabefeld: Feld und Button getrennt */
 combobox box.horizontal.linked entry.combo:not(.x):not(.y),
 combobox box.horizontal.linked entry.combo:not(.x):not(.y):focus {
