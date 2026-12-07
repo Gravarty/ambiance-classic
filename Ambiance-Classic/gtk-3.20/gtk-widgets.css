@@ -4385,80 +4385,8 @@ menu {
     padding: 2px 0 4px 0;
 }
 
-/* 11.04 Werkzeugleiste: Hover flach pfirsich, aktiver Umschalter hell erhaben, Trenner kurz */
-toolbar button:hover {
-    border-image: none;
-    border-style: solid;
-    border-width: 1px;
-    border-radius: 4px;
-    border-color: #f0946d;
-    background-image: none;
-    background-color: #f1dbd1;
-    box-shadow: none;
-}
-
-toolbar button:checked,
-toolbar button:checked:hover {
-    border-image: none;
-    border-style: solid;
-    border-width: 1px;
-    border-radius: 3px;
-    border-color: #aaa6a2 #b0aca8 #b6b2af #b0aca8;
-    background-image: linear-gradient(to bottom, #f5f4f3, #e0dddc);
-    background-color: #ebe9e8;
-    box-shadow: inset 0 1px #e8e7e6;
-}
-
-toolbar separator {
-    min-width: 1px;
-    margin: 7px 6px 6px 8px;
-    border-style: solid;
-    border-width: 0 1px 0 0;
-    border-color: transparent #f9f9f9 transparent #dddddd;
-    background-color: #dddddd;
-    background-image: none;
-}
-
-toolbar button,
-toolbar button:focus,
-toolbar button:backdrop {
-    padding: 4px;
-    min-width: 0;
-    min-height: 0;
-    border-image: none;
-    border-style: solid;
-    border-width: 1px;
-    border-color: transparent;
-    border-radius: 4px;
-    background-image: none;
-    background-color: transparent;
-    box-shadow: none;
-}
-
 toolbar {
     padding: 2px;
-}
-
-/* ==== Werkzeugleisten-Buttons: Reihenfolge und Spezifitaet ====
-   1. Helle Werkzeugleiste (GTK2 11.04, Pfirsich-Hover): "toolbar button ..." - niedrige Spezifitaet, gilt ueberall.
-   2. Dunkle Primary-Toolbar (Caja, EOM): ".primary-toolbar button ..." - muss alles, was die hellen Regeln
-      setzen, selbst wieder festlegen, weil die Klasse bei EOM am Container statt an der GtkToolbar sitzt
-      (CSS kennt keine Negation des Vorfahren). Deshalb stehen die Primary-Regeln hier direkt dahinter. */
-
-/* Primary-Toolbar-Buttons behalten Rundung und Border-Image-Schnitt des normalen Buttons.
-   Wichtig, wenn die Klasse primary-toolbar am Container sitzt (EOM): die Regeln fuer
-   Werkzeugleisten (toolbar button ...) setzen sonst border-image: none zurueck. */
-.primary-toolbar button,
-.primary-toolbar button:hover,
-.primary-toolbar button:checked,
-.primary-toolbar button:checked:hover,
-.primary-toolbar button:focus,
-.primary-toolbar button:backdrop {
-    padding: 5px 6px;
-    border-radius: 8px;
-    border-image-width: 10px 12px 10px 12px;
-    border-image-slice: 10 12 10 12;
-    border-image-repeat: stretch;
 }
 
 /* Caja/primary toolbar: gedrueckt klar sichtbar (Hover-Regel mit flat ist spezifischer) */
