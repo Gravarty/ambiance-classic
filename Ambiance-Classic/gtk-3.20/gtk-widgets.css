@@ -1253,7 +1253,8 @@ menuitem {
     padding: 0px;
     background: transparent;
     border-radius: 0;
-    padding: 3px 5px 3px 5px;
+    padding: 2px 4px 2px 4px;
+    border: 1px solid transparent;
 
     text-shadow: none;
 }
@@ -1276,13 +1277,14 @@ menu menuitem:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@selected_bg_color, 1.1)),
                                      to (shade (@selected_bg_color, 0.9)));
-    border-image: none;
-    border-image-width: 0;
-    box-shadow: inset 0 0 0 1px shade (@selected_bg_color, 0.7),
-                inset 2px 0 shade (@selected_bg_color, 1.02),
-                inset -2px 0 shade (@selected_bg_color, 1.02),
-                inset 0 2px shade (@selected_bg_color, 1.16),
-                inset 0 -2px shade (@selected_bg_color, 0.96);
+    border-image: -gtk-gradient (linear, left top, left bottom,
+                                 from (shade (@selected_bg_color, 0.7)),
+                                 to (shade (@selected_bg_color, 0.7))) 1;
+    border-image-width: 1px;
+    box-shadow: inset 1px 0 shade (@selected_bg_color, 1.02),
+                inset -1px 0 shade (@selected_bg_color, 1.02),
+                inset 0 1px shade (@selected_bg_color, 1.16),
+                inset 0 -1px shade (@selected_bg_color, 0.96);
 
     color: @selected_fg_color;
     text-shadow: 0 -1px shade (@selected_bg_color, 0.7);
@@ -4377,38 +4379,6 @@ menu menuitem:disabled * {
 
 menu {
     padding: 2px 0 4px 0;
-}
-
-/* 11.04 Menueleiste: 26px (1px Linien oben/unten), Eintrag oben abgerundet */
-menubar,
-.menubar {
-    background-color: #3c3b37;
-    min-height: 24px;
-    border-style: solid;
-    border-width: 1px 0;
-    border-top-color: #403e3a;
-    border-bottom-color: #353431;
-}
-
-menubar > menuitem {
-    padding: 0 8px 0 7px;
-    margin-top: 1px;
-    border-style: solid;
-    border-width: 1px;
-    border-color: transparent;
-    border-image: none;
-    border-image-width: 0;
-    min-width: 0;
-}
-
-menubar > menuitem:hover,
-menubar > menuitem:selected {
-    border-color: #2e2e2c;
-    border-image: none;
-    border-image-width: 0;
-    border-radius: 4px 4px 0 0;
-    background-image: linear-gradient(to bottom, #545450, #42413d);
-    box-shadow: inset 1px 0 #3b3a38, inset -1px 0 #3b3a38, inset 0 1px #3e3d3b;
 }
 
 /* 11.04 Werkzeugleiste: Hover flach pfirsich, aktiver Umschalter hell erhaben, Trenner kurz */

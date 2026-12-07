@@ -210,14 +210,14 @@ PanelApplet.wnck-applet .wnck-pager {
 
 /* set normal menubar menu menuitem */
 .mate-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem {
-    padding: 4px 5px 4px 5px;
-    border-width: 0px;
+    padding: 3px 4px 3px 4px;
+    border-width: 1px;
 }
 
 /* set Mate menu menuitem */
 .mate-panel-menu-bar menu menuitem {
-    padding: 4px 5px 4px 5px;
-    border-width: 0px;
+    padding: 3px 4px 3px 4px;
+    border-width: 1px;
 }
 
 /* all applets */
@@ -831,8 +831,3 @@ matekbd-keyboard-drawing:selected {
     border-radius: 0px;
 }
 
-/* Panel-Menueleiste: urspruengliche Abstaende (1px Rand + 4px = 5px wie vorher) */
-.mate-panel-menu-bar menubar > menuitem {
-    padding: 2px 4px 2px 4px;
-    margin: 0;
-}
