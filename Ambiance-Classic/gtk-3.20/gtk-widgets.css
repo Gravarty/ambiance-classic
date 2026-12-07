@@ -1576,7 +1576,11 @@ notebook GtkDrawingArea {
 
 paned separator {
     background-color: transparent;
-    border-color: @borders;
+    background-image: none;
+    border-style: none;
+    border-width: 0;
+    min-width: 3px;
+    min-height: 3px;
 }
 
 /************
@@ -2660,7 +2664,7 @@ spinner:checked:disabled {
  * statusbar *
  *************/
 statusbar {
-    border-top: 1px solid shade (@bg_color, 0.9);
+    border-top: 1px solid transparent;
     box-shadow: inset 0 1px shade (@bg_color, 1.037);
 }
 
