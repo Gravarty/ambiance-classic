@@ -1972,6 +1972,64 @@ scrollbar.horizontal slider:hover {
     min-height: 11px;
 }
 
+/* overlay scrollbars (GTK >= 3.16): thin indicator until hovered or dragged,
+   rules as in Adwaita 3.24.53 */
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
+    border-color: transparent;
+    opacity: 0.4;
+    background-color: transparent;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) trough {
+    background-image: none;
+    border-color: transparent;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider {
+    margin: 0;
+    min-width: 3px;
+    min-height: 3px;
+    background-color: @fg_color;
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid white;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) button {
+    min-width: 5px;
+    min-height: 5px;
+    background-color: @fg_color;
+    background-clip: padding-box;
+    border-radius: 100%;
+    border: 1px solid white;
+    -gtk-icon-source: none;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal slider {
+    margin: 0 2px;
+    min-width: 40px;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).horizontal button {
+    margin: 1px 2px;
+    min-width: 5px;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical slider {
+    margin: 2px 0;
+    min-height: 40px;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering).vertical button {
+    margin: 2px 1px;
+    min-height: 5px;
+}
+
+scrollbar.overlay-indicator.dragging,
+scrollbar.overlay-indicator.hovering {
+    opacity: 0.8;
+}
+
 /*******************
  * scrolled window *
  *******************/
