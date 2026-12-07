@@ -2664,8 +2664,8 @@ spinner:checked:disabled {
  * statusbar *
  *************/
 statusbar {
-    border-top: 1px solid transparent;
-    box-shadow: inset 0 1px shade (@bg_color, 1.037);
+    border-top: 1px solid shade (@bg_color, 1.037);
+    box-shadow: none;
 }
 
 /**********
@@ -4849,7 +4849,7 @@ button:not(.flat):not(.image-button) { padding-top: 6px; }
 radiobutton, checkbutton { padding-top: 2px; padding-bottom: 2px; }
 radiobutton { padding-top: 1px; }
 
-statusbar { margin: -6px -10px -6px -10px; padding: 4px 0; }
+statusbar { margin: 0 -10px -6px -10px; padding: 1px 0; }
 
 /* Fokus wie GTK2: gefuellte Box um das Label, kein gestrichelter Rahmen */
 radiobutton:focus, checkbutton:focus { border-color: transparent; }
