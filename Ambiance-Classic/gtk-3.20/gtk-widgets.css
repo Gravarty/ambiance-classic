@@ -2009,7 +2009,7 @@ scrollbar.vertical button.up { -gtk-icon-source: -gtk-icontheme("pan-up-symbolic
 scrollbar.vertical button.down { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
 
 .scrollbar.trough,
-scrollbar trough {
+scrollbar contents {
     background-image: -gtk-gradient (linear, left top, right top,
                                      from (shade (@bg_color, 0.9)),
                                      to (shade (@bg_color, 0.95)));
@@ -2017,14 +2017,14 @@ scrollbar trough {
     border-radius: 20px;
 }
 
-scrollbar.horizontal trough {
+scrollbar.horizontal contents {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@bg_color, 0.9)),
                                      to (shade (@bg_color, 0.95)));
 }
 
-.scrollbar.contents,
-scrollbar contents {
+/* the rounded frame sits on contents so the stepper arrows are inside it (11.04) */
+scrollbar trough {
     background-color: transparent;
     background-image: none;
     border: none;
@@ -2067,7 +2067,7 @@ scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
     background-color: transparent;
 }
 
-scrollbar.overlay-indicator:not(.dragging):not(.hovering) trough {
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) contents {
     background-image: none;
     border-color: transparent;
 }
