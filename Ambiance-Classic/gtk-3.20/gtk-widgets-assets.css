@@ -525,8 +525,8 @@ toolbar menu radio:checked:disabled {
  *********************/
 scale slider,
 scale.horizontal contents:only-child trough slider {
-    background-image: -gtk-scaled(url("assets/slider-horizontal.png"),
-                                  url("assets/slider-horizontal@2.png"));
+    background-image: -gtk-scaled(url("assets/slider-horizontal-1104.png"),
+                                  url("assets/slider-horizontal-1104@2.png"));
     background-repeat: no-repeat;
 }
 
@@ -538,23 +538,23 @@ scale.horizontal:backdrop slider {
 scale slider:hover,
 scale.horizontal slider:hover,
 scale.horizontal contents:only-child trough slider:hover {
-    background-image: -gtk-scaled(url("assets/slider-horizontal-hover.png"),
-                                  url("assets/slider-horizontal-hover@2.png"));
+    background-image: -gtk-scaled(url("assets/slider-horizontal-1104.png"),
+                                  url("assets/slider-horizontal-1104@2.png"));
     background-repeat: no-repeat;
 }
 
 scale slider:focus,
 scale.horizontal slider:focus,
 scale.horizontal contents:only-child trough slider:focus {
-    background-image: -gtk-scaled(url("assets/slider-horizontal-focused.png"),
-                                  url("assets/slider-horizontal-focused@2.png"));
+    background-image: -gtk-scaled(url("assets/slider-horizontal-1104.png"),
+                                  url("assets/slider-horizontal-1104@2.png"));
 }
 
 scale slider:hover:focus,
 scale.horizontal slider:hover:focus,
 scale.horizontal contents:only-child trough slider:hover:focus {
-    background-image: -gtk-scaled(url("assets/slider-horizontal-focused-hover.png"),
-                                  url("assets/slider-horizontal-focused-hover@2.png"));
+    background-image: -gtk-scaled(url("assets/slider-horizontal-1104.png"),
+                                  url("assets/slider-horizontal-1104@2.png"));
 }
 
 scale:disabled slider,
