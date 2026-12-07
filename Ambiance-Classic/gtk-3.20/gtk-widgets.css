@@ -4391,9 +4391,11 @@ menubar,
 }
 
 menubar > menuitem {
-    padding: 0 9px 0 8px;
+    padding: 0 8px 0 7px;
     margin-top: 1px;
-    border-width: 0;
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent;
     border-image: none;
     border-image-width: 0;
     min-width: 0;
@@ -4401,13 +4403,12 @@ menubar > menuitem {
 
 menubar > menuitem:hover,
 menubar > menuitem:selected {
-    border-width: 0;
+    border-color: #2e2e2c;
     border-image: none;
     border-image-width: 0;
     border-radius: 4px 4px 0 0;
     background-image: linear-gradient(to bottom, #545450, #42413d);
-    box-shadow: inset 1px 0 #3b3a38, inset -1px 0 #3b3a38, inset 0 1px #3e3d3b,
-                inset 0 2px #5b5b54, inset 2px 0 #50504b, inset -2px 0 #50504b;
+    box-shadow: inset 1px 0 #3b3a38, inset -1px 0 #3b3a38, inset 0 1px #3e3d3b;
 }
 
 /* 11.04 Werkzeugleiste: Hover flach pfirsich, aktiver Umschalter hell erhaben, Trenner kurz */
