@@ -200,12 +200,14 @@ PanelApplet.wnck-applet .wnck-pager {
 }
 
 /* set selected menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem:hover {
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar menubar > menuitem:selected {
     background-color: transparent;
     background-clip: border-box;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 1.38)),
-                                     to (shade (@dark_bg_color, 1.11)));
+    background-image: linear-gradient(to bottom, #545450, #42413d);
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 1px 0 #3b3a38, inset -1px 0 #3b3a38, inset 0 1px #3e3d3b,
+                inset 0 2px #5b5b54, inset 2px 0 #50504b, inset -2px 0 #50504b;
 }
 
 /* set normal menubar menu menuitem */
