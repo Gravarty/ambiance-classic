@@ -1996,10 +1996,10 @@ scrollbar button:backdrop {
     border: none;
     box-shadow: none;
     padding: 0;
-    min-width: 14px;
-    min-height: 14px;
-    color: @fg_color;
-    -gtk-icon-transform: scale(0.65);
+    min-width: 12px;
+    min-height: 12px;
+    color: #6d6d6d;
+    -gtk-icon-transform: scale(0.85);
 }
 
 scrollbar button:disabled { color: shade (@bg_color, 0.7); }
@@ -2071,31 +2071,39 @@ scrollbar.vertical button.down { -gtk-icon-source: -gtk-icontheme("pan-down-symb
 .scrollbar.trough,
 scrollbar contents {
     background-image: -gtk-gradient (linear, left top, right top,
-                                     from (shade (@bg_color, 0.9)),
-                                     to (shade (@bg_color, 0.95)));
+                                     from (shade (@bg_color, 1.06)),
+                                     to (shade (@bg_color, 0.98)));
     border: 1px solid shade (@bg_color, 0.74);
     border-radius: 20px;
 }
 
 scrollbar.horizontal contents {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 0.9)),
-                                     to (shade (@bg_color, 0.95)));
+                                     from (shade (@bg_color, 1.06)),
+                                     to (shade (@bg_color, 0.98)));
 }
 
 /* the rounded frame sits on contents so the stepper arrows are inside it (11.04) */
 scrollbar trough {
     background-color: transparent;
-    background-image: none;
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@bg_color, 0.9)),
+                                     to (shade (@bg_color, 0.95)));
     border: 1px solid shade (@bg_color, 0.74);
     border-radius: 20px;
 }
 
-scrollbar.horizontal trough { margin: -1px 0; }
+scrollbar.horizontal trough {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 0.9)),
+                                     to (shade (@bg_color, 0.95)));
+    margin: -1px 0;
+}
 scrollbar.vertical trough { margin: 0 -1px; }
 
 scrollbar.horizontal button { min-height: 11px; }
 scrollbar.vertical button { min-width: 11px; }
+scrollbar button arrow, scrollbar button image { min-width: 0; min-height: 0; }
 
 .scrollbar.slider,
 scrollbar slider,
@@ -2110,7 +2118,7 @@ scrollbar.vertical slider:hover {
     background-repeat: no-repeat, repeat;
     border: 1px solid shade (@bg_color, 0.74);
     border-radius: 20px;
-    box-shadow: inset 0 0 0 1px shade (@bg_color, 1.1);
+    box-shadow: inset 1px 0 0 0 shade (@bg_color, 1.1);
     margin: 0;
     min-width: 11px;
     min-height: 15px;
@@ -2124,6 +2132,8 @@ scrollbar.horizontal slider:hover {
                                      to (shade (@bg_color, 0.92)));
     min-width: 15px;
     min-height: 11px;
+    margin: -1px 0;
+    box-shadow: inset 0 1px 0 0 shade (@bg_color, 1.1);
 }
 
 /* overlay scrollbars (GTK >= 3.16): until hovered or dragged only a thin
@@ -2132,6 +2142,11 @@ scrollbar.horizontal slider:hover {
 scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
     border-color: transparent;
     background-color: transparent;
+}
+
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) trough {
+    background-image: none;
+    border-color: transparent;
 }
 
 scrollbar.overlay-indicator:not(.dragging):not(.hovering) contents {
