@@ -410,35 +410,29 @@ combobox:last-child entry + box.linked button {
     border-radius: 0;
 }
 
-.primary-toolbar .linked button,
 headerbar .linked button,
 headerbar .horizontal.linked button {
     box-shadow: inset 1px 0 @panel_lighter_color,
                 inset -1px 0 @dark_borders;
 }
 
-.primary-toolbar .linked button:first-child,
 headerbar .linked button:first-child,
 headerbar .horizontal.linked button:first-child {
     box-shadow: inset -1px 0 @dark_borders;
 }
 
-.primary-toolbar .linked button:last-child,
 headerbar .linked button:last-child,
 headerbar .horizontal.linked button:last-child {
     box-shadow: inset 1px 0 @panel_lighter_color
 }
 
-.primary-toolbar .linked button:active,
 headerbar .linked button:active,
 headerbar .horizontal.linked button:active,
-.primary-toolbar .linked button:disabled,
 headerbar .linked button:disabled,
 headerbar .horizontal.linked button:disabled {
     box-shadow: none;
 }
 
-.primary-toolbar .linked button:only-child,
 headerbar .linked button:only-child,
 headerbar .horizontal.linked button:only-child {
     box-shadow: none;
@@ -882,7 +876,6 @@ entry > image.right {
     padding-left: 5px;
 }
 
-.primary-toolbar entry progress,
 headerbar entry progress {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@selected_bg_color, 0.8)),
@@ -1128,7 +1121,6 @@ infobar.error:backdrop,
  * menu *
  ********/
 toolbar headerbar menu,
-.primary-toolbar button menu,
 headerbar button menu,
 menu {
     /* 11.04 Murrine menustyle=2: lighter glow (bg*1.14) at the top that fades into
@@ -1304,8 +1296,6 @@ toolbar headerbar menu menuitem:disabled,
 toolbar headerbar menu menuitem *:disabled,
 toolbutton menu menuitem:disabled,
 toolbutton menu menuitem *:disabled,
-.primary-toolbar button menu menuitem:disabled,
-.primary-toolbar button menu menuitem *:disabled,
 headerbar button menu menuitem:disabled,
 headerbar button menu menuitem *:disabled,
 menuitem:disabled,
@@ -1357,8 +1347,6 @@ menuitem entry {
     border-image-width: 1px;
 }
 
-.primary-toolbar scale trough,
-.primary-toolbar scale trough:backdrop,
 headerbar scale trough,
 headerbar scale trough:backdrop,
 menuitem scale trough {
@@ -3067,10 +3055,6 @@ window.csd > .titlebar:not(headerbar) {
     color: @backdrop_fg_color;
 }
 
-/*******************
- * primary-toolbar *
- *******************/
-.primary-toolbar,
 .maximized .titlebar:not(headerbar),
 .maximized headerbar,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
@@ -3101,7 +3085,6 @@ window.csd > .titlebar:not(headerbar) {
 }
 
 
-.primary-toolbar:backdrop,
 .maximized .titlebar:not(headerbar):backdrop,
 .maximized headerbar:backdrop,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
@@ -3116,7 +3099,6 @@ window.csd > .titlebar:not(headerbar) {
     color: @backdrop_dark_fg_color;
 }
 
-.primary-toolbar:disabled,
 .maximized .titlebar:not(headerbar):disabled,
 .maximized headerbar:disabled,
 .titlebar.toolbar-mode:disabled,
@@ -3124,11 +3106,9 @@ headerbar:disabled {
     text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
 }
 
-.primary-toolbar button,
 .titlebar button,
 headerbar button,
-headerbar button:disabled,
-.primary-toolbar button.flat:hover {
+headerbar button:disabled {
     background: transparent;
     border-image-source: -gtk-scaled(url("assets/button-toolbar.png"),
                                      url("assets/button-toolbar@2.png"));
@@ -3136,11 +3116,8 @@ headerbar button:disabled,
     color: @dark_fg_color;
 }
 
-/* 14.04: toolbar and header bar buttons keep the default button padding */
-.primary-toolbar button,
 headerbar button:not(.titlebutton),
-headerbar button:not(.titlebutton):disabled,
-.primary-toolbar button.flat:hover {
+headerbar button:not(.titlebutton):disabled {
     padding: 5px 6px;
 }
 
@@ -3152,33 +3129,22 @@ headerbar button:not(.titlebutton) {
     margin-bottom: 6px;
 }
 
-.primary-toolbar button,
 headerbar button *,
 headerbar button:disabled * {
     text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
 }
 
-.primary-toolbar button.flat {
-    border-image-source: none;
-    background: transparent;
-}
-
-.primary-toolbar button:focus,
 headerbar button:focus {
     border-image-source: -gtk-scaled(url("assets/button-toolbar-focused.png"),
                                      url("assets/button-toolbar-focused@2.png"));
 }
 
-.primary-toolbar button:active,
-.primary-toolbar button:checked,
 headerbar button:active,
 headerbar button:checked {
     border-image-source: -gtk-scaled(url("assets/button-toolbar-active.png"),
                                      url("assets/button-toolbar-active@2.png"));
 }
 
-.primary-toolbar button:active:focus,
-.primary-toolbar button:checked:focus,
 headerbar button:active:focus,
 headerbar button:checked:focus,
 headerbar button:hover:focus {
@@ -3186,7 +3152,6 @@ headerbar button:hover:focus {
                                      url("assets/button-toolbar-active-focused@2.png"));
 }
 
-.primary-toolbar button:backdrop,
 headerbar button:backdrop,
 headerbar button:disabled:backdrop,
 headerbar button:checked:backdrop {
@@ -3196,26 +3161,17 @@ headerbar button:checked:backdrop {
                                      url("assets/backdrop-button-toolbar@2.png"));
 }
 
-.primary-toolbar button:backdrop,
 headerbar button:backdrop *,
 headerbar button:disabled:backdrop *,
 headerbar button:checked:backdrop * {
     text-shadow: 0 -1px @dark_borders;
 }
 
-.primary-toolbar button.flat:backdrop {
-    border-image-source: none;
-}
-
-.primary-toolbar button:active:backdrop,
-.primary-toolbar button:checked:backdrop,
 headerbar button:active:backdrop {
     border-image-source: -gtk-scaled(url("assets/backdrop-button-toolbar-active.png"),
                                      url("assets/backdrop-button-toolbar-active@2.png"));
 }
 
-.primary-toolbar button:hover,
-.primary-toolbar button:checked,
 headerbar button:hover,
 headerbar button:checked,
 headerbar button:backdrop:hover,
@@ -3271,25 +3227,16 @@ headerbar stackswitcher.horizontal button.text-button:last-child:checked {
     padding-left: 8px;
 }
 
-.primary-toolbar button:checked:disabled,
-.primary-toolbar button:disabled,
 headerbar button:checked:disabled,
 headerbar button:disabled {
     text-shadow: none;
 }
 
-.primary-toolbar button:disabled,
 headerbar button:disabled {
     border-image-source: -gtk-scaled(url("assets/button-toolbar-disabled.png"),
                                      url("assets/button-toolbar-disabled@2.png"));
 }
 
-.primary-toolbar button.flat:disabled {
-    background-image: none;
-    border-image-source: inherit;
-}
-
-.primary-toolbar button:checked:disabled,
 headerbar button:checked:disabled {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@dark_bg_color, 0.94)),
@@ -3311,7 +3258,6 @@ headerbar button.suggested-action:not(:disabled) {
     border-radius: 12px;
 }
 
-.primary-toolbar button.suggested-action:not(:disabled),
 .maximized headerbar button.suggested-action:not(:disabled),
 .maximized .titlebar:not(headerbar) button.suggested-action:not(:disabled) {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3325,7 +3271,6 @@ headerbar button.suggested-action:hover {
                                      to (shade (@suggested_action_bg, 0.75)));
 }
 
-.primary-toolbar button.suggested-action:hover,
 .maximized headerbar button.suggested-action:hover,
 .maximized .titlebar:not(headerbar) button.suggested-action:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3343,7 +3288,6 @@ headerbar button.suggested-action:backdrop:not(:disabled) {
                                      to (shade (@suggested_action_bg, 0.65)));
 }
 
-.primary-toolbar button.suggested-action:backdrop:not(:disabled),
 .maximized headerbar button.suggested-action:backdrop:not(:disabled),
 .maximized .titlebar:not(headerbar) button.suggested-action:backdrop:not(:disabled) {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3357,7 +3301,6 @@ headerbar button.suggested-action:hover:backdrop {
                                      to (shade (@suggested_action_bg, 0.75)));
 }
 
-.primary-toolbar button.suggested-action:hover:backdrop,
 .maximized headerbar button.suggested-action:hover:backdrop,
 .maximized .titlebar:not(headerbar) button.suggested-action:hover:backdrop {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3375,7 +3318,6 @@ headerbar button.suggested-action:active {
                                      to (shade (@suggested_action_bg, 0.65)));
 }
 
-.primary-toolbar button.suggested-action:active,
 .maximized headerbar button.suggested-action:active,
 .maximized .titlebar:not(headerbar) button.suggested-action:active {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3387,23 +3329,19 @@ headerbar button.suggested-action:disabled * {
     text-shadow: none;
 }
 
-.primary-toolbar .linked button.suggested-action,
 headerbar .linked button.suggested-action {
     box-shadow: inset 1px 0 @suggested_action_bg,
                 inset -1px 0 shade (@suggested_action_bg, 0.65);
 }
 
-.primary-toolbar .linked button.suggested-action:first-child,
 headerbar .linked button.suggested-action:first-child {
     box-shadow: inset -1px 0 shade (@suggested_action_bg, 0.65);
 }
 
-.primary-toolbar .linked button.suggested-action:last-child,
 headerbar .linked button.suggested-action:last-child {
     box-shadow: inset 1px 0 @suggested_action_bg;
 }
 
-.primary-toolbar .linked button.suggested-action:backdrop,
 headerbar .linked button.suggested-action:backdrop {
     box-shadow: inset 1px 0 shade (@suggested_action_bg, 0.65),
                 inset -1px 0 shade (@suggested_action_bg, 0.65);
@@ -3423,7 +3361,6 @@ headerbar button.destructive-action:not(:disabled) {
     border-radius: 12px;
 }
 
-.primary-toolbar button.destructive-action:not(:disabled),
 .maximized headerbar button.destructive-action:not(:disabled),
 .maximized .titlebar:not(headerbar) button.destructive-action:not(:disabled) {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3437,7 +3374,6 @@ headerbar button.destructive-action:hover {
                                      to (shade (@error_bg_color, 0.75)));
 }
 
-.primary-toolbar button.destructive-action:hover,
 .maximized headerbar button.destructive-action:hover,
 .maximized .titlebar:not(headerbar) button.destructive-action:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3456,7 +3392,6 @@ headerbar button.destructive-action:backdrop:not(:disabled) {
                                      to (shade (@error_bg_color, 0.65)));
 }
 
-.primary-toolbar button.destructive-action:backdrop:not(:disabled),
 .maximized headerbar button.destructive-action:backdrop:not(:disabled),
 .maximized .titlebar:not(headerbar) button.destructive-action:backdrop:not(:disabled) {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3470,7 +3405,6 @@ headerbar button.destructive-action:hover:backdrop {
                                      to (shade (@error_bg_color, 0.75)));
 }
 
-.primary-toolbar button.destructive-action:hover:backdrop,
 .maximized headerbar button.destructive-action:hover:backdrop,
 .maximized .titlebar:not(headerbar) button.destructive-action:hover:backdrop {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3488,7 +3422,6 @@ headerbar button.destructive-action:active {
                                      to (shade (@error_bg_color, 0.65)));
 }
 
-.primary-toolbar button.destructive-action:active,
 .maximized headerbar button.destructive-action:active,
 .maximized .titlebar:not(headerbar) button.destructive-action:active {
     background-image: -gtk-gradient (linear, left top, left bottom,
@@ -3500,31 +3433,24 @@ headerbar button.destructive-action:disabled * {
     text-shadow: none;
 }
 
-.primary-toolbar .linked button.destructive-action,
 headerbar .linked button.destructive-action {
     box-shadow: inset 1px 0 @error_bg_color,
                 inset -1px 0 shade (@error_bg_color, 0.65);
 }
 
-.primary-toolbar .linked button.destructive-action:first-child,
 headerbar .linked button.destructive-action:first-child {
     box-shadow: inset -1px 0 shade (@error_bg_color, 0.65);
 }
 
-.primary-toolbar .linked button.destructive-action:last-child,
 headerbar .linked button.destructive-action:last-child {
     box-shadow: inset 1px 0 @error_bg_color;
 }
 
-.primary-toolbar .linked button.destructive-action:backdrop,
 headerbar .linked button.destructive-action:backdrop {
     box-shadow: inset 1px 0 shade (@error_bg_color, 0.65),
                 inset -1px 0 shade (@error_bg_color, 0.65);
 }
 
-.primary-toolbar separator,
-.primary-toolbar separator,
-.primary-toolbar separator:disabled,
 headerbar separator,
 headerbar separator:disabled,
 .titlebar separator,
@@ -4405,23 +4331,61 @@ menu {
     padding: 2px 0 4px 0;
 }
 
+/* 11.04 Werkzeugleiste (GTK2 Ambiance): helle Leiste, Buttons flach; Hover/Gedrueckt/Umschalter nach gemessenem Murrine-Rendering */
 toolbar {
     padding: 2px;
 }
 
-/* Caja/primary toolbar: gedrueckt klar sichtbar (Hover-Regel mit flat ist spezifischer) */
-.primary-toolbar button.flat:hover:active,
-.primary-toolbar button:hover:active,
-.primary-toolbar button.flat:active,
-.primary-toolbar button:checked:hover,
-.primary-toolbar button.flat:checked {
+toolbar button,
+toolbar button:focus,
+toolbar button:backdrop {
+    padding: 4px;
+    min-width: 0;
+    min-height: 0;
+    border-image: none;
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent;
+    border-radius: 5px;
+    background-image: none;
     background-color: transparent;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 0.7)),
-                                     to (shade (@dark_bg_color, 0.85)));
-    border-image-source: -gtk-scaled(url("assets/button-toolbar-active.png"),
-                                     url("assets/button-toolbar-active@2.png"));
     box-shadow: none;
+}
+
+toolbar button:hover:not(:disabled) {
+    border-image: none;
+    background-image: linear-gradient(to bottom, #ffffff 0%, #fcfcfc 38%, #f5f4f3 65%, #f0efee 85%, #f2f1f0 100%);
+    background-color: #ffffff;
+    border-color: #c4c1be #c1bebb #b6b3af #c1bebb;
+    box-shadow: 0 1px #e7e5e4;
+}
+
+toolbar button:active:not(:disabled),
+toolbar button:hover:active:not(:disabled) {
+    border-image: none;
+    background-image: linear-gradient(to bottom, #e9e7e5 0%, #f6f5f4 15%, #efeeeb 50%, #dedcda 85%);
+    background-color: #e9e7e5;
+    border-color: #a9a5a1 #b2aeab #b6b2af #b2aeab;
+    box-shadow: none;
+}
+
+toolbar button:checked:not(:disabled),
+toolbar button:checked:hover:not(:disabled) {
+    border-image: none;
+    background-image: linear-gradient(to bottom, #f7f6f5 0%, #fefefe 14%, #fcfcfb 45%, #f0efee 85%, #f2f1f0 100%);
+    background-color: #fcfcfb;
+    border-color: #b6b3af #bdbab7 #c4c1be #bdbab7;
+    box-shadow: none;
+}
+
+toolbar separator {
+    min-width: 1px;
+    margin: 7px 6px 6px 8px;
+    border-style: solid;
+    border-width: 0 1px 0 0;
+    border-color: transparent #f9f8f8 transparent #dddbd9;
+    background-color: #dddbd9;
+    background-image: none;
 }
 
 /* 11.04 Spaltenkopf (Murrine): 26px, dunkle Linie rechts + helle Linie links der naechsten Spalte */
