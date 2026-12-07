@@ -106,7 +106,11 @@
 .mate-panel-menu-bar,
 PanelToplevel.background {
     background-color: @dark_bg_color;
-    background-image: none;
+    /* mate-panel ignores -gtk-gradient, so the 11.10 panel gradient
+     * (shade 1.5 -> 1.05) is a bitmap */
+    background-image: url("assets/panel-gradient.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     /* normal panel */
     color: @dark_fg_color;
     /* transparent panel, light desktop background*/
