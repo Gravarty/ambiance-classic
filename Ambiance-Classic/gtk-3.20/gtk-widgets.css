@@ -3151,7 +3151,9 @@ headerbar button:not(.titlebutton):disabled,
 .primary-toolbar button:hover,
 .primary-toolbar button:checked,
 .primary-toolbar button:checked:hover,
+.primary-toolbar button:focus,
 .primary-toolbar button:backdrop {
+    padding: 5px 6px;
     border-radius: 8px;
     border-image-width: 10px 12px 10px 12px;
     border-image-slice: 10 12 10 12;
