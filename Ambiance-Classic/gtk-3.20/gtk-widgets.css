@@ -65,15 +65,8 @@ button.flat {
     border-color: transparent;
 }
 
-button.flat.link.text-button:hover,
-button.flat.link.text-button:visited,
-button.flat.link.text-button:backdrop:hover {
-    background-color: inherit;
-    background-image: none;
-    border-image-source: none;
-}
-
-button.flat.link.text-button:hover > label {
+/* LinkButton wie GTK2: Link immer unterstrichen, Hover zeigt normalen Button */
+button.link.text-button > label {
     text-decoration-line: underline;
 }
 
@@ -4816,4 +4809,28 @@ progressbar.vertical trough progress {
     min-width: 10px;
     border-image: -gtk-scaled(url("assets/progressbar-fill-1104-v.png"),
                               url("assets/progressbar-fill-1104-v@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
+}
+
+/* Hover: rosa Flaeche hinter Check/Radio wie GTK2 */
+checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
+
+/* Werkzeugleisten-Buttons wie GTK2: flach, beim Hover/Aktiv weisse Flaeche */
+toolbar:not(.primary-toolbar):not(.x) button.flat:not(:disabled):hover:not(:checked):not(.y),
+toolbar:not(.primary-toolbar):not(.x) button.flat:not(:disabled):active:not(:checked):not(.y) {
+    background-color: #ffffff;
+    background-image: linear-gradient(to bottom, #ffffff 0%, #fcfcfb 40%, #f1f0ef 75%, #ebeae8 100%);
+    border: 1px solid #bdbab7;
+    border-bottom-color: #b8b4b1;
+    border-image: none;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
+}
+toolbar:not(.primary-toolbar):not(.x) button.flat:checked:not(:disabled):not(.y) {
+    background-color: #faf9f9;
+    background-image: linear-gradient(to bottom, #fafaf9 0%, #f8f7f6 40%, #f1f0ef 75%, #ebeae8 100%);
+    border: 1px solid #bdbab7;
+    border-bottom-color: #b8b4b1;
+    border-image: none;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
 }
