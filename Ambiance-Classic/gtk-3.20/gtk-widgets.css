@@ -4360,11 +4360,13 @@ menu menuitem radio {
     margin-right: 8px;
 }
 
-menu menuitem check:checked {
+menu menuitem check:checked,
+menu menuitem check:checked:hover {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-check-1104.png"),url("assets/menu-check-1104@2.png"));
 }
 
-menu menuitem radio:checked {
+menu menuitem radio:checked,
+menu menuitem radio:checked:hover {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-radio-1104.png"),url("assets/menu-radio-1104@2.png"));
 }
 
