@@ -199,19 +199,13 @@ PanelApplet.wnck-applet .wnck-pager {
     box-shadow: none;
 }
 
-/* set selected menubar menuitem: Original-Panelbutton von 11.04 */
-.mate-panel-menu-bar menubar > menuitem:hover,
-.mate-panel-menu-bar menubar > menuitem:selected {
+/* set selected menubar menuitem */
+.mate-panel-menu-bar menubar > menuitem:hover {
     background-color: transparent;
-    background-image: url("assets/panel-button-hover.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.mate-panel-menu-bar menubar > menuitem:selected {
-    background-image: url("assets/panel-button-active.png");
+    background-clip: border-box;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 1.38)),
+                                     to (shade (@dark_bg_color, 1.11)));
 }
 
 /* set normal menubar menu menuitem */
@@ -237,24 +231,23 @@ PanelApplet.wnck-applet .wnck-pager {
     color: @dark_fg_color;
     /* transparent panel light desktop background*/
     /* color: @fg_color; */
-    padding: 1px;
+    padding: 2px;
     border-radius: 3px;
     border-image: none;
-    border-style: solid;
-    border-width: 1px;
-    border-color: transparent;
     text-shadow: 0 -1px shade (@dark_bg_color, 0.6);
 }
 
 .mate-panel-menu-bar #PanelApplet button:hover:active,
 .mate-panel-menu-bar #PanelApplet button.flat:hover:active,
 .mate-panel-menu-bar #PanelApplet button.toggle:hover:active,
-.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover:active {
-    background-image: url("assets/panel-button-active.png");
-    background-size: 100% 100%;
-    border-color: transparent;
-    box-shadow: none;
-    border-radius: 0;
+.mate-panel-menu-bar #PanelApplet button.flat.toggle:hover:active
+.mate-panel-menu-bar #PanelApplet button.flat:backdrop,
+.mate-panel-menu-bar #PanelApplet button:backdrop {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 0.85)),
+                                     to (shade (@dark_bg_color, 1.0)));
+    border-color: shade (@dark_bg_color, 0.9);
+    border-radius: 3px;
     border-image: none;
     color: @dark_fg_color;
 }
@@ -263,12 +256,13 @@ PanelApplet.wnck-applet .wnck-pager {
 .mate-panel-menu-bar #PanelApplet button.flat:hover,
 .mate-panel-menu-bar #PanelApplet button.toggle:hover,
 .mate-panel-menu-bar #PanelApplet button.flat.toggle:hover {
-    background-image: url("assets/panel-button-hover.png");
-    background-size: 100% 100%;
-    border-color: transparent;
-    border-radius: 0;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 1.7)),
+                                     to (shade (@dark_bg_color, 1.25)));
+    border-color: alpha (shade (@dark_bg_color, 1.0), 0.6);
+    border-left-color: alpha (shade (@dark_bg_color, 1.5), 0.4);
+    border-radius: 3px;
     border-image: none;
-    box-shadow: none;
     color: @dark_fg_color;
 }
 
@@ -276,13 +270,12 @@ PanelApplet.wnck-applet .wnck-pager {
 .mate-panel-menu-bar #PanelApplet button.flat:checked,
 .mate-panel-menu-bar #PanelApplet button.toggle:checked,
 .mate-panel-menu-bar #PanelApplet button.flat.toggle:checked {
-    background-image: url("assets/panel-button-active.png");
-    background-size: 100% 100%;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 0.75)),
+                                     to (shade (@dark_bg_color, 0.9)));
     color: @dark_fg_color;
-    border-color: transparent;
-    border-radius: 0;
+    border-radius: 3px;
     border-image: none;
-    box-shadow: none;
 }
 
 na-tray-applet {
@@ -836,4 +829,33 @@ matekbd-keyboard-drawing:selected {
 
 #xkb-layout-chooser > box.dialog-vbox > box.vertical > box.vertical > frame > border {
     border-radius: 0px;
+}
+
+/* Panel behaelt das urspruengliche Menueleisten-Aussehen (Caja-Overrides gelten hier nicht) */
+.mate-panel-menu-bar menubar,
+.mate-panel-menu-bar menubar:backdrop {
+    border-width: 0;
+    border-style: none;
+    min-height: 24px;
+}
+
+.mate-panel-menu-bar menubar > menuitem {
+    padding: 3px 5px 3px 5px;
+    margin: 0;
+    border-width: 0;
+    border-image: none;
+    border-image-width: 0;
+    border-radius: 0;
+}
+
+.mate-panel-menu-bar menubar > menuitem:hover,
+.mate-panel-menu-bar menubar > menuitem:selected {
+    border-radius: 0;
+    border-image: none;
+    border-image-width: 0;
+    background-color: transparent;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@dark_bg_color, 1.38)),
+                                     to (shade (@dark_bg_color, 1.11)));
+    box-shadow: inset 0 1px 1px 0 shade (@dark_bg_color, 1.8);
 }
