@@ -4657,3 +4657,8 @@ spinbutton.horizontal entry:active {
     box-shadow: none;
     background-color: transparent;
 }
+
+spinbutton.horizontal:focus entry,
+spinbutton.horizontal entry:focus {
+    border-right-color: #cd5728;
+}
