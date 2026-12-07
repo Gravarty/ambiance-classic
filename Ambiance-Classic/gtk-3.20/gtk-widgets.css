@@ -4878,24 +4878,3 @@ progressbar.vertical trough progress {
 
 /* Hover: rosa Flaeche hinter Check/Radio wie GTK2 */
 checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
-
-/* Werkzeugleisten-Buttons wie GTK2: flach, beim Hover/Aktiv weisse Flaeche */
-toolbar:not(.primary-toolbar):not(.x) button.flat:not(:disabled):hover:not(:checked):not(.y),
-toolbar:not(.primary-toolbar):not(.x) button.flat:not(:disabled):active:not(:checked):not(.y) {
-    background-color: #ffffff;
-    background-image: linear-gradient(to bottom, #ffffff 0%, #fcfcfb 40%, #f1f0ef 75%, #ebeae8 100%);
-    border: 1px solid #bdbab7;
-    border-bottom-color: #b8b4b1;
-    border-image: none;
-    border-radius: 5px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7);
-}
-toolbar:not(.primary-toolbar):not(.x) button.flat:checked:not(:disabled):not(.y) {
-    background-color: #faf9f9;
-    background-image: linear-gradient(to bottom, #fafaf9 0%, #f8f7f6 40%, #f1f0ef 75%, #ebeae8 100%);
-    border: 1px solid #bdbab7;
-    border-bottom-color: #b8b4b1;
-    border-image: none;
-    border-radius: 5px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
-}
