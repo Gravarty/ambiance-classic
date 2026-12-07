@@ -7,6 +7,6 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=Ambiance-Classic
 MetacityTheme=Ambiance-Classic
-IconTheme=Humanity-Classic
+IconTheme=Ubuntu-Mono-Dark-Classic
 CursorTheme=DMZ-White
 ButtonLayout=close,minimize,maximize:
