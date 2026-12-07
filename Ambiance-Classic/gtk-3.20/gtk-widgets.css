@@ -4658,42 +4658,16 @@ spinbutton.horizontal entry:active {
     background-color: transparent;
 }
 
-/* Fokus: Orange nur ums Eingabefeld, Pfeil-Streifen behaelt graue Kontur */
-spinbutton.horizontal:focus button,
-spinbutton.horizontal:focus button:hover,
-spinbutton.horizontal:focus button:active {
-    margin-top: 0;
-    margin-bottom: 0;
-    border-top-width: 0;
-    border-bottom-width: 0;
-    background-repeat: no-repeat;
-    background-size: 100% 1px, 100% 1px, 100% 100%;
-    background-position: left top, left bottom, 0 0;
-}
-
-spinbutton.horizontal:focus button {
-    background-image: linear-gradient(#ada9a5, #ada9a5), linear-gradient(#ada9a5, #ada9a5),
-                      linear-gradient(to bottom, #fefefd, #dedcda);
-}
-
-spinbutton.horizontal:focus button:hover {
-    background-image: linear-gradient(#ada9a5, #ada9a5), linear-gradient(#ada9a5, #ada9a5),
-                      linear-gradient(to bottom, #ffffff, #e6e4e2);
-}
-
-spinbutton.horizontal:focus button:active {
-    background-image: linear-gradient(#ada9a5, #ada9a5), linear-gradient(#ada9a5, #ada9a5),
-                      linear-gradient(to bottom, #d6d3d0, #e8e6e4);
-}
-
-spinbutton.horizontal:focus button:nth-child(last) {
-    margin-right: 0;
-    border-width: 0 1px 0 0;
-    border-color: #ada9a5;
-    border-style: solid;
-    border-radius: 0 2px 2px 0;
+/* Fokus: Orange nur ums Eingabefeld (Ring am inneren Entry), Streifen bleibt grau */
+spinbutton.horizontal:focus {
+    border-image: -gtk-scaled(url("assets/entry.png"),url("assets/entry@2.png")) 10 12 10 12 / 10px 12px 10px 12px stretch;
 }
 
 spinbutton.horizontal:focus entry {
-    border-right-color: #c8c5c2;
+    border-image: -gtk-scaled(url("assets/entry-focused-spin.png"),url("assets/entry-focused-spin@2.png")) 10 1 10 12 / 10px 1px 10px 12px stretch;
+    border-width: 1px 1px 1px 1px;
+    border-style: solid;
+    border-color: transparent;
+    border-radius: 8px 0 0 8px;
+    margin: -1px 0 -1px -1px;
 }
