@@ -4658,7 +4658,22 @@ spinbutton.horizontal entry:active {
     background-color: transparent;
 }
 
-spinbutton.horizontal:focus entry,
-spinbutton.horizontal entry:focus {
-    border-right-color: #cd5728;
+/* Fokus: Orange nur ums Eingabefeld, Pfeil-Streifen behaelt graue Kontur */
+spinbutton.horizontal:focus button {
+    margin-top: 0;
+    margin-bottom: 0;
+    border-top: 1px solid #ada9a5;
+    border-bottom: 1px solid #ada9a5;
+}
+
+spinbutton.horizontal:focus button:nth-child(last) {
+    margin-right: 0;
+    border-width: 1px 1px 1px 0;
+    border-color: #ada9a5;
+    border-style: solid;
+    border-radius: 0 3px 3px 0;
+}
+
+spinbutton.horizontal:focus entry {
+    border-right-color: #c8c5c2;
 }
