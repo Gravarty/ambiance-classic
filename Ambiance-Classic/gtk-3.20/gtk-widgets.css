@@ -42,9 +42,8 @@ button {
     padding: 5px 6px;
 
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 1.08)),
-                                     color-stop (0.5, @button_bg_color),
-                                     to (shade (@button_bg_color, 0.94)));
+                                     from (shade (@button_bg_color, 1.03)),
+                                     to (shade (@button_bg_color, 0.90)));
 
     color: @fg_color;
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
@@ -117,9 +116,8 @@ button:focus {
 
 button:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 1.12)),
-                                     color-stop (0.5, @button_bg_color),
-                                     to (shade (@button_bg_color, 0.96)));
+                                     from (shade (@button_bg_color, 1.075)),
+                                     to (shade (@button_bg_color, 0.945)));
     border-image-source: -gtk-scaled(url("assets/button-hover.png"),
                                      url("assets/button-hover@2.png"));
 }
@@ -149,8 +147,9 @@ button.destructive-action:hover:backdrop {
 }
 
 button:disabled {
-    background-image: none;
-    background-color: mix (#ebebeb, @bg_color, 0.5);
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 0.983)),
+                                     to (shade (@bg_color, 0.942)));
 
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
     border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
@@ -196,8 +195,8 @@ button.destructive-action:checked:backdrop {
 
 button:active {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (#dcdcdc),
-                                     to (#f3f3f3));
+                                     from (shade (@button_bg_color, 0.99)),
+                                     to (shade (@button_bg_color, 0.87)));
     border-image-source: -gtk-scaled(url("assets/button-active-hover.png"),
                                      url("assets/button-active-hover@2.png"));
 }
@@ -1631,6 +1630,27 @@ progressbar {
     border-radius: 8px;
     border-width: 0px;
     padding: 3px;
+}
+
+/* 11.04: bar fills the whole height, trough is etched (dark top, white bottom) */
+progressbar {
+    padding: 0;
+}
+
+progressbar trough {
+    min-height: 12px;
+    background-image: none;
+    background-color: shade (@bg_color, 0.945);
+    border-radius: 7px;
+    border-image: -gtk-scaled(url("assets/progressbar-trough-1104.png"),
+                              url("assets/progressbar-trough-1104@2.png")) 7 7 7 7 / 7px 7px 7px 7px stretch;
+}
+
+progressbar trough progress {
+    min-height: 10px;
+    border-radius: 6px;
+    border-image: -gtk-scaled(url("assets/progressbar-fill-1104.png"),
+                              url("assets/progressbar-fill-1104@2.png")) 6 6 6 6 / 6px 6px 6px 6px stretch;
 }
 
 menubar menuitem scale highlight.left,
