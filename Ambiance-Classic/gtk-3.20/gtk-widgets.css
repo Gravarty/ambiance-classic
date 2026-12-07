@@ -4333,13 +4333,13 @@ menu {
 
 /* 11.04 Werkzeugleiste (GTK2 Ambiance): helle Leiste, Buttons flach; Hover/Gedrueckt/Umschalter nach gemessenem Murrine-Rendering */
 toolbar {
-    padding: 2px;
+    padding: 1px;
 }
 
 toolbar button,
 toolbar button:focus,
 toolbar button:backdrop {
-    padding: 4px;
+    padding: 5px;
     min-width: 0;
     min-height: 0;
     border-image: none;
@@ -4349,6 +4349,15 @@ toolbar button:backdrop {
     border-radius: 5px;
     background-image: none;
     background-color: transparent;
+    box-shadow: none;
+}
+
+/* Tastaturfokus: flach pfirsich (im GTK2-Rendering ist das der Fokus-Zustand, nicht der Maus-Hover) */
+toolbar button:focus:not(:disabled):not(:active):not(:checked) {
+    border-image: none;
+    background-image: none;
+    background-color: #f1dbd1;
+    border-color: #f0936c;
     box-shadow: none;
 }
 
@@ -4380,7 +4389,7 @@ toolbar button:checked:hover:not(:disabled) {
 
 toolbar separator {
     min-width: 1px;
-    margin: 7px 6px 6px 8px;
+    margin: 7px 5px 9px 5px;
     border-style: solid;
     border-width: 0 1px 0 0;
     border-color: transparent #f9f8f8 transparent #dddbd9;
