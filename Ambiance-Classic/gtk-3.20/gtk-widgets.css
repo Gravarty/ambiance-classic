@@ -1978,10 +1978,35 @@ scale.horizontal.fine-tune slider:hover:active {
 
 .scrollbar,
 scrollbar {
-    -GtkScrollbar-has-backward-stepper: 0;
-    -GtkScrollbar-has-forward-stepper: 0;
+    -GtkScrollbar-has-backward-stepper: 1;
+    -GtkScrollbar-has-forward-stepper: 1;
     border-radius: 20px;
 }
+
+/* Stepper arrows at the ends, like 11.04 (Murrine): no button box, small arrow */
+scrollbar button,
+scrollbar button:hover,
+scrollbar button:active,
+scrollbar button:disabled,
+scrollbar button:backdrop {
+    background-image: none;
+    background-color: transparent;
+    border-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    min-width: 14px;
+    min-height: 14px;
+    color: @fg_color;
+    -gtk-icon-transform: scale(0.65);
+}
+
+scrollbar button:disabled { color: shade (@bg_color, 0.7); }
+
+scrollbar.horizontal button.up { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
+scrollbar.horizontal button.down { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
+scrollbar.vertical button.up { -gtk-icon-source: -gtk-icontheme("pan-up-symbolic"); }
+scrollbar.vertical button.down { -gtk-icon-source: -gtk-icontheme("pan-down-symbolic"); }
 
 .scrollbar.trough,
 scrollbar trough {
