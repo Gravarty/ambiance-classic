@@ -4539,3 +4539,44 @@ spinbutton:disabled,
 spinbutton:disabled:backdrop {
     background-color: transparent;
 }
+
+spinbutton.horizontal button,
+spinbutton.horizontal button:focus {
+    background-image: linear-gradient(to bottom,
+                                      shade (@button_bg_color, 1.03),
+                                      shade (@button_bg_color, 0.90));
+}
+
+spinbutton.horizontal button:hover,
+spinbutton.horizontal button:focus:hover {
+    background-image: linear-gradient(to bottom,
+                                      shade (@button_bg_color, 1.08),
+                                      shade (@button_bg_color, 0.95));
+}
+
+spinbutton.horizontal button:active,
+spinbutton.horizontal button:focus:active {
+    background-image: linear-gradient(to bottom,
+                                      shade (@button_bg_color, 0.88),
+                                      shade (@button_bg_color, 0.98));
+}
+
+spinbutton.horizontal button:disabled {
+    background-image: none;
+}
+
+spinbutton.horizontal button {
+    margin-top: 1px;
+    margin-bottom: 1px;
+}
+
+spinbutton.horizontal button:nth-child(last),
+spinbutton.horizontal button:nth-child(last):hover,
+spinbutton.horizontal button:nth-child(last):focus,
+spinbutton.horizontal button:nth-child(last):active,
+spinbutton.horizontal button:nth-child(last):focus:active,
+spinbutton.horizontal button:nth-child(last):focus:hover,
+spinbutton.horizontal button:nth-child(last):disabled {
+    border-radius: 0 6px 6px 0;
+    margin-right: 1px;
+}
