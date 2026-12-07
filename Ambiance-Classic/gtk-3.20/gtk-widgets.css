@@ -4503,7 +4503,7 @@ spinbutton:backdrop {
 
 spinbutton:disabled,
 spinbutton:disabled:backdrop {
-    background-color: transparent;
+    background-color: #ebeae8;
 }
 
 spinbutton.horizontal button,
@@ -4529,6 +4529,7 @@ spinbutton.horizontal button:focus:active {
 
 spinbutton.horizontal button:disabled {
     background-image: none;
+    background-color: #f5f4f3;
 }
 
 spinbutton.horizontal button {
