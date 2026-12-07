@@ -20,7 +20,7 @@
 
 /* theme common colors */
 @define-color button_text_shadow alpha(white, 0.4);
-@define-color button_bg_color shade (@bg_color, 1.02); /*shade (#cdcdcd, 1.08);*/
+@define-color button_bg_color shade (#cdcdcd, 1.06);
 @define-color notebook_button_bg_color shade (@bg_color, 1.02);
 @define-color button_insensitive_bg_color mix (@button_bg_color, @bg_color, 0.6);
 
@@ -65,6 +65,7 @@
 @import url("apps/nemo.css");
 @import url("apps/mozilla.css");
 @import url("apps/gnome-panel.css");
+@import url("apps/mate-applications.css");
 @import url("apps/gnome-boxes.css");
 @import url("apps/gnome-flashback.css");
 @import url("apps/gnome-terminal.css");

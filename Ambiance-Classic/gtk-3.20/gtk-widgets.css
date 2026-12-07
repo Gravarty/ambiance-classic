@@ -2635,8 +2635,7 @@ tooltip decoration {
 }
 
 .maximized decoration,
-.fullscreen decoration,
-.unity-csd decoration {
+.fullscreen decoration {
     margin: 0;
     border-radius: 0;
     box-shadow: none;
@@ -2908,7 +2907,6 @@ window.csd > .titlebar:not(headerbar) {
 .maximized headerbar,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar),
-window.csd.unity-csd.maximized .titlebar,
 .titlebar.toolbar-mode {
     -GtkWidget-window-dragging: true;
 
@@ -2945,7 +2943,6 @@ window.csd.unity-csd.maximized .titlebar,
 .maximized headerbar:backdrop,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar):backdrop,
-window.csd.unity-csd.maximized .titlebar:backdrop,
 .titlebar.toolbar-mode:backdrop {
     background-image: none;
     background-color: @dark_bg_color;
@@ -2960,7 +2957,6 @@ window.csd.unity-csd.maximized .titlebar:backdrop,
 .maximized .titlebar:not(headerbar):disabled,
 .maximized headerbar:disabled,
 .titlebar.toolbar-mode:disabled,
-window.csd.unity-csd.maximized .titlebar:disabled,
 headerbar:disabled {
     text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
 }
