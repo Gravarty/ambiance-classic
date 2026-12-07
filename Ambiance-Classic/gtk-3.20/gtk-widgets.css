@@ -2932,11 +2932,6 @@ window.csd > .titlebar:not(headerbar) {
 }
 
 
-.maximized .menubar:not(:backdrop),
-.maximized menubar:not(:backdrop) {
-    background-color: @maximized_header_color;
-}
-
 .primary-toolbar:backdrop,
 .maximized .titlebar:not(headerbar):backdrop,
 .maximized headerbar:backdrop,
