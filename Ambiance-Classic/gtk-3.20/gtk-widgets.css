@@ -4605,3 +4605,13 @@ spinbutton.horizontal entry,
 spinbutton.horizontal entry:active {
     border-right-color: #c8c5c2;
 }
+
+spinbutton.horizontal button:nth-child(last),
+spinbutton.horizontal button:nth-child(last):hover,
+spinbutton.horizontal button:nth-child(last):focus,
+spinbutton.horizontal button:nth-child(last):active,
+spinbutton.horizontal button:nth-child(last):focus:active,
+spinbutton.horizontal button:nth-child(last):focus:hover,
+spinbutton.horizontal button:nth-child(last):disabled {
+    border-radius: 0 2px 2px 0;
+}
