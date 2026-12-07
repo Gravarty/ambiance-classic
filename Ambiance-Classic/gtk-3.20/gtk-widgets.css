@@ -4828,3 +4828,8 @@ combobox box.linked button.combo arrow:not(.x):not(.y):not(.z) {
 
 /* button: Hoehe/Textlage wie GTK2 */
 button:not(.flat):not(.image-button) { padding-top: 6px; }
+
+radiobutton, checkbutton { padding-top: 2px; padding-bottom: 2px; }
+radiobutton { padding-top: 1px; }
+
+statusbar { margin: -6px -10px -6px -10px; padding: 0; }
