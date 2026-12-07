@@ -2890,6 +2890,12 @@ headerbar button:disabled,
     color: @dark_fg_color;
 }
 
+/* 14.04: toolbar buttons keep the default button padding */
+.primary-toolbar button,
+.primary-toolbar button.flat:hover {
+    padding: 5px 6px;
+}
+
 .primary-toolbar button,
 headerbar button *,
 headerbar button:disabled * {
