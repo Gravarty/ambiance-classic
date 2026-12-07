@@ -4671,3 +4671,114 @@ spinbutton.horizontal:focus entry {
     border-radius: 8px 0 0 8px;
     margin: -1px 0 -1px -1px;
 }
+
+/* 11.04 senkrechte Skala */
+scale.vertical trough {
+    min-width: 1px;
+    margin: 0 5px;
+    border-width: 0 3px;
+    border-radius: 0;
+    background-image: none;
+    border-image: -gtk-scaled(url("assets/scale-trough-1104-v.png"),url("assets/scale-trough-1104-v@2.png")) 7 3 7 3 / 7px 3px 7px 3px stretch;
+}
+
+scale.vertical trough highlight {
+    margin: 0 -2px;
+    min-width: 1px;
+    border-style: solid;
+    border-width: 6px 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: -gtk-scaled(url("assets/scale-fill-mid-1104-v.png"),url("assets/scale-fill-mid-1104-v@2.png"));
+    background-size: 100% 1px;
+    background-repeat: repeat-y;
+    box-shadow: none;
+    border-image: -gtk-scaled(url("assets/scale-fill-1104-v.png"),url("assets/scale-fill-1104-v@2.png")) 6 0 6 0 / 6px 0 6px 0 stretch;
+}
+
+scale.vertical slider,
+scale.vertical slider:hover,
+scale.vertical slider:focus,
+scale.vertical slider:hover:focus {
+    min-width: 22px;
+    min-height: 16px;
+    margin: 0 -10px 0 -11px;
+    background-size: auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: -gtk-scaled(url("assets/slider-vertical-1104.png"),url("assets/slider-vertical-1104@2.png"));
+}
+
+/* 11.04 deaktivierte Skala: Rinne wie aktiv, Fuellung und Griff heller */
+scale:disabled trough,
+scale.horizontal:disabled trough {
+    background-image: none;
+    background-color: shade (@bg_color, 0.945);
+    border-image: -gtk-scaled(url("assets/scale-trough-1104.png"),url("assets/scale-trough-1104@2.png")) 3 7 3 7 / 3px 7px 3px 7px stretch;
+}
+
+scale.vertical:disabled trough {
+    background-image: none;
+    background-color: shade (@bg_color, 0.945);
+    border-image: -gtk-scaled(url("assets/scale-trough-1104-v.png"),url("assets/scale-trough-1104-v@2.png")) 7 3 7 3 / 7px 3px 7px 3px stretch;
+}
+
+scale.horizontal trough highlight:disabled {
+    background-color: transparent;
+    background-image: -gtk-scaled(url("assets/scale-fill-mid-disabled-1104.png"),url("assets/scale-fill-mid-disabled-1104@2.png"));
+    border-image: -gtk-scaled(url("assets/scale-fill-disabled-1104.png"),url("assets/scale-fill-disabled-1104@2.png")) 0 6 0 6 / 0 6px 0 6px stretch;
+}
+
+scale.vertical trough highlight:disabled {
+    background-color: transparent;
+    background-image: -gtk-scaled(url("assets/scale-fill-mid-disabled-1104-v.png"),url("assets/scale-fill-mid-disabled-1104-v@2.png"));
+    border-image: -gtk-scaled(url("assets/scale-fill-disabled-1104-v.png"),url("assets/scale-fill-disabled-1104-v@2.png")) 6 0 6 0 / 6px 0 6px 0 stretch;
+}
+
+scale.horizontal slider:disabled {
+    background-image: -gtk-scaled(url("assets/slider-horizontal-disabled-1104.png"),url("assets/slider-horizontal-disabled-1104@2.png"));
+}
+
+scale.vertical slider:disabled {
+    background-image: -gtk-scaled(url("assets/slider-vertical-disabled-1104.png"),url("assets/slider-vertical-disabled-1104@2.png"));
+}
+
+/* 11.04 Skala: Hoehe/Abstand und Fokus-Kasten wie GTK2 */
+scale.horizontal {
+    min-height: 17px;
+    padding: 3px;
+    margin: 1px 1px 1px 1px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+scale.vertical {
+    min-width: 12px;
+    padding: 1px 3px;
+    margin: 0 1px 1px 1px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+}
+
+scale:focus {
+    background-color: #f1dbd1;
+    border-color: #f0936c;
+}
+
+scale trough,
+scale:disabled trough,
+scale.vertical trough,
+scale.vertical:disabled trough {
+    background-color: alpha (black, 0.055);
+}
+
+scale.horizontal slider:disabled,
+scale.horizontal contents:only-child trough slider:disabled,
+scale:disabled slider {
+    background-image: -gtk-scaled(url("assets/slider-horizontal-disabled-1104.png"),url("assets/slider-horizontal-disabled-1104@2.png"));
+}
+
+scale.vertical:disabled slider,
+scale.vertical slider:disabled {
+    background-image: -gtk-scaled(url("assets/slider-vertical-disabled-1104.png"),url("assets/slider-vertical-disabled-1104@2.png"));
+}
