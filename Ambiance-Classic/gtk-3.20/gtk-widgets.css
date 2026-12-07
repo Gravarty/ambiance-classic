@@ -4580,3 +4580,28 @@ spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 6px 6px 0;
     margin-right: 1px;
 }
+
+spinbutton.horizontal button,
+spinbutton.horizontal button:focus {
+    background-image: linear-gradient(to bottom, #fefefd, #dedcda);
+    border-right-color: #c8c5c2;
+}
+
+spinbutton.horizontal button:hover,
+spinbutton.horizontal button:focus:hover {
+    background-image: linear-gradient(to bottom, #ffffff, #e6e4e2);
+}
+
+spinbutton.horizontal button:active,
+spinbutton.horizontal button:focus:active {
+    background-image: linear-gradient(to bottom, #d6d3d0, #e8e6e4);
+}
+
+spinbutton.horizontal button:nth-child(last) {
+    border-right-color: transparent;
+}
+
+spinbutton.horizontal entry,
+spinbutton.horizontal entry:active {
+    border-right-color: #c8c5c2;
+}
