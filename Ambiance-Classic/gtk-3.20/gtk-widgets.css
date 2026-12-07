@@ -4796,6 +4796,11 @@ combobox box.linked entry.combo + button.combo arrow:not(.x):not(.y):not(.z) {
 /* button: Hoehe/Textlage wie GTK2 */
 button:not(.flat):not(.image-button):not(.titlebutton) { padding-top: 6px; }
 
+/* Pfadleiste (Caja-Widget hat die Klasse caja-pathbar, nicht path-bar): alle Pfad-Buttons gleich hoch -
+   sonst macht ein Button ohne Symbol (z.B. "home") die ganze Leiste 1px hoeher */
+.caja-pathbar button:not(.flat):not(.image-button):not(.titlebutton),
+.path-bar button:not(.flat):not(.image-button):not(.titlebutton) { padding-top: 5px; }
+
 radiobutton, checkbutton { padding-top: 2px; padding-bottom: 2px; }
 radiobutton { padding-top: 1px; }
 
