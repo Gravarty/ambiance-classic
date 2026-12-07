@@ -4370,6 +4370,24 @@ menu menuitem radio:checked:hover {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-radio-1104.png"),url("assets/menu-radio-1104@2.png"));
 }
 
+/* ungewaehlt: GTK2/Murrine zeichnet im Menue nichts */
+menu menuitem check:not(:checked),
+menu menuitem check:not(:checked):hover,
+menu menuitem check:not(:checked):disabled,
+menu menuitem radio:not(:checked),
+menu menuitem radio:not(:checked):hover,
+menu menuitem radio:not(:checked):disabled {
+    -gtk-icon-source: none;
+}
+
+menu menuitem check:checked:disabled {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-check-1104-disabled.png"),url("assets/menu-check-1104-disabled@2.png"));
+}
+
+menu menuitem radio:checked:disabled {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-radio-1104-disabled.png"),url("assets/menu-radio-1104-disabled@2.png"));
+}
+
 menu menuitem arrow.right {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104.png"),url("assets/menu-arrow-1104@2.png"));
     min-width: 3px;
