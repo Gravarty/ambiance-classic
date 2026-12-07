@@ -3144,22 +3144,6 @@ headerbar button:not(.titlebutton):disabled,
     padding: 5px 6px;
 }
 
-/* Primary-Toolbar-Buttons behalten Rundung und Border-Image-Schnitt des normalen Buttons.
-   Wichtig, wenn die Klasse primary-toolbar am Container sitzt (EOM): die Regeln fuer
-   Werkzeugleisten (toolbar button ...) setzen sonst border-image: none zurueck. */
-.primary-toolbar button,
-.primary-toolbar button:hover,
-.primary-toolbar button:checked,
-.primary-toolbar button:checked:hover,
-.primary-toolbar button:focus,
-.primary-toolbar button:backdrop {
-    padding: 5px 6px;
-    border-radius: 8px;
-    border-image-width: 10px 12px 10px 12px;
-    border-image-slice: 10 12 10 12;
-    border-image-repeat: stretch;
-}
-
 /* GTK 3.24 Adwaita: same vertical margin for entries and buttons in a header bar */
 headerbar entry,
 headerbar spinbutton,
@@ -4453,6 +4437,28 @@ toolbar button:backdrop {
 
 toolbar {
     padding: 2px;
+}
+
+/* ==== Werkzeugleisten-Buttons: Reihenfolge und Spezifitaet ====
+   1. Helle Werkzeugleiste (GTK2 11.04, Pfirsich-Hover): "toolbar button ..." - niedrige Spezifitaet, gilt ueberall.
+   2. Dunkle Primary-Toolbar (Caja, EOM): ".primary-toolbar button ..." - muss alles, was die hellen Regeln
+      setzen, selbst wieder festlegen, weil die Klasse bei EOM am Container statt an der GtkToolbar sitzt
+      (CSS kennt keine Negation des Vorfahren). Deshalb stehen die Primary-Regeln hier direkt dahinter. */
+
+/* Primary-Toolbar-Buttons behalten Rundung und Border-Image-Schnitt des normalen Buttons.
+   Wichtig, wenn die Klasse primary-toolbar am Container sitzt (EOM): die Regeln fuer
+   Werkzeugleisten (toolbar button ...) setzen sonst border-image: none zurueck. */
+.primary-toolbar button,
+.primary-toolbar button:hover,
+.primary-toolbar button:checked,
+.primary-toolbar button:checked:hover,
+.primary-toolbar button:focus,
+.primary-toolbar button:backdrop {
+    padding: 5px 6px;
+    border-radius: 8px;
+    border-image-width: 10px 12px 10px 12px;
+    border-image-slice: 10 12 10 12;
+    border-image-repeat: stretch;
 }
 
 /* Caja/primary toolbar: gedrueckt klar sichtbar (Hover-Regel mit flat ist spezifischer) */
