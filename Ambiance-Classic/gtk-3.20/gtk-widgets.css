@@ -4514,6 +4514,13 @@ notebook header {
     border-color: #b8b4b0;
 }
 
+/* GTK2: show-border=FALSE zeichnet keinen Rahmen (GTK3: Klasse .frame fehlt) */
+notebook:not(.frame) > stack {
+    border-style: none;
+    box-shadow: none;
+    background-color: transparent;
+}
+
 notebook:focus tab:checked label {
     border-color: #f2946e;
     background-color: #f7e0d7;
