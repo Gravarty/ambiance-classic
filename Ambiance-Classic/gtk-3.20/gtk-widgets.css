@@ -4484,3 +4484,31 @@ frame > border {
     border-color: #dad7d5;
     box-shadow: 1px 1px 0 #fbfbfb;
 }
+
+/* 11.04 Notebook: Seitenflaeche heller mit Rahmen #b8b4b0 und Innenkanten, aktiver Reiter */
+notebook header.top tab:checked,
+notebook header.top tab:checked:hover {
+    background-image: linear-gradient(to bottom, #fdfdfd, #f6f6f5);
+}
+
+notebook > stack {
+    background-color: #f7f6f6;
+    border-style: solid;
+    border-width: 0 1px 1px 1px;
+    border-color: #b8b4b0;
+    border-radius: 0 0 3px 3px;
+    box-shadow: inset 1px 1px #ffffff, inset -1px -1px #eeeceb;
+}
+
+notebook header {
+    border-color: #b8b4b0;
+}
+
+notebook:focus tab:checked label {
+    border-color: #f2946e;
+    background-color: #f7e0d7;
+}
+
+notebook tab:not(:checked) label {
+    color: #6c6b6b;
+}
