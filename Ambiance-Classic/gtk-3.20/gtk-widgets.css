@@ -2003,6 +2003,69 @@ scrollbar button:backdrop {
 
 scrollbar button:disabled { color: shade (@bg_color, 0.7); }
 
+/* stepper cells: lighter field with a divider towards the trough (11.04) */
+scrollbar.horizontal button,
+scrollbar.horizontal button:hover,
+scrollbar.horizontal button:active,
+scrollbar.horizontal button:disabled,
+scrollbar.horizontal button:backdrop {
+    background-image: linear-gradient(to bottom,
+                                      shade (@bg_color, 1.06),
+                                      shade (@bg_color, 0.98));
+    border-style: solid;
+    border-color: shade (@bg_color, 0.74);
+    border-width: 0;
+}
+
+scrollbar.horizontal button.up,
+scrollbar.horizontal button.up:hover,
+scrollbar.horizontal button.up:active,
+scrollbar.horizontal button.up:disabled,
+scrollbar.horizontal button.up:backdrop {
+    border-right-width: 1px;
+    border-radius: 20px 0 0 20px;
+}
+
+scrollbar.horizontal button.down,
+scrollbar.horizontal button.down:hover,
+scrollbar.horizontal button.down:active,
+scrollbar.horizontal button.down:disabled,
+scrollbar.horizontal button.down:backdrop {
+    border-left-width: 1px;
+    border-radius: 0 20px 20px 0;
+}
+
+scrollbar.vertical button,
+scrollbar.vertical button:hover,
+scrollbar.vertical button:active,
+scrollbar.vertical button:disabled,
+scrollbar.vertical button:backdrop {
+    background-image: linear-gradient(to right,
+                                      shade (@bg_color, 1.06),
+                                      shade (@bg_color, 0.98));
+    border-style: solid;
+    border-color: shade (@bg_color, 0.74);
+    border-width: 0;
+}
+
+scrollbar.vertical button.up,
+scrollbar.vertical button.up:hover,
+scrollbar.vertical button.up:active,
+scrollbar.vertical button.up:disabled,
+scrollbar.vertical button.up:backdrop {
+    border-bottom-width: 1px;
+    border-radius: 20px 20px 0 0;
+}
+
+scrollbar.vertical button.down,
+scrollbar.vertical button.down:hover,
+scrollbar.vertical button.down:active,
+scrollbar.vertical button.down:disabled,
+scrollbar.vertical button.down:backdrop {
+    border-top-width: 1px;
+    border-radius: 0 0 20px 20px;
+}
+
 scrollbar.horizontal button.up { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
 scrollbar.horizontal button.down { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
 scrollbar.vertical button.up { -gtk-icon-source: -gtk-icontheme("pan-up-symbolic"); }
