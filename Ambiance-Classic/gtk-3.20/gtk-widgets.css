@@ -3144,6 +3144,20 @@ headerbar button:not(.titlebutton):disabled,
     padding: 5px 6px;
 }
 
+/* Primary-Toolbar-Buttons behalten Rundung und Border-Image-Schnitt des normalen Buttons.
+   Wichtig, wenn die Klasse primary-toolbar am Container sitzt (EOM): die Regeln fuer
+   Werkzeugleisten (toolbar button ...) setzen sonst border-image: none zurueck. */
+.primary-toolbar button,
+.primary-toolbar button:hover,
+.primary-toolbar button:checked,
+.primary-toolbar button:checked:hover,
+.primary-toolbar button:backdrop {
+    border-radius: 8px;
+    border-image-width: 10px 12px 10px 12px;
+    border-image-slice: 10 12 10 12;
+    border-image-repeat: stretch;
+}
+
 /* GTK 3.24 Adwaita: same vertical margin for entries and buttons in a header bar */
 headerbar entry,
 headerbar spinbutton,
@@ -4386,8 +4400,7 @@ menu {
 }
 
 /* 11.04 Werkzeugleiste: Hover flach pfirsich, aktiver Umschalter hell erhaben, Trenner kurz */
-toolbar:not(.primary-toolbar) button:hover,
-toolbar:not(.primary-toolbar) button.flat:hover {
+toolbar button:hover {
     border-image: none;
     border-style: solid;
     border-width: 1px;
@@ -4398,8 +4411,8 @@ toolbar:not(.primary-toolbar) button.flat:hover {
     box-shadow: none;
 }
 
-toolbar:not(.primary-toolbar) button:checked,
-toolbar:not(.primary-toolbar) button:checked:hover {
+toolbar button:checked,
+toolbar button:checked:hover {
     border-image: none;
     border-style: solid;
     border-width: 1px;
@@ -4410,7 +4423,7 @@ toolbar:not(.primary-toolbar) button:checked:hover {
     box-shadow: inset 0 1px #e8e7e6;
 }
 
-toolbar:not(.primary-toolbar) separator {
+toolbar separator {
     min-width: 1px;
     margin: 7px 6px 6px 8px;
     border-style: solid;
@@ -4420,9 +4433,9 @@ toolbar:not(.primary-toolbar) separator {
     background-image: none;
 }
 
-toolbar:not(.primary-toolbar) button,
-toolbar:not(.primary-toolbar) button:focus,
-toolbar:not(.primary-toolbar) button:backdrop {
+toolbar button,
+toolbar button:focus,
+toolbar button:backdrop {
     padding: 4px;
     min-width: 0;
     min-height: 0;
