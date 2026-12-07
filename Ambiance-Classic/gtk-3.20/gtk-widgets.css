@@ -4309,3 +4309,59 @@ scale.horizontal trough highlight {
 scale.horizontal trough {
     border-width: 3px 0;
 }
+
+/* 11.04 Menue: Zeilenhoehe 24, Trenner 7px, Haken/Radio/Pfeil wie Murrine */
+menu menuitem {
+    padding: 5px 11px 2px 5px;
+}
+
+menu separator {
+    min-height: 0;
+    margin-top: 3px;
+    margin-bottom: 2px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+menu menuitem check,
+menu menuitem radio {
+    background-image: none;
+    box-shadow: none;
+    border-style: none;
+    min-width: 12px;
+    min-height: 9px;
+    margin-left: 2px;
+    margin-right: 4px;
+}
+
+menu menuitem radio {
+    min-width: 5px;
+    min-height: 5px;
+    margin-left: 5px;
+    margin-right: 8px;
+}
+
+menu menuitem check:checked {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-check-1104.png"),url("assets/menu-check-1104@2.png"));
+}
+
+menu menuitem radio:checked {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-radio-1104.png"),url("assets/menu-radio-1104@2.png"));
+}
+
+menu menuitem arrow.right {
+    -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104.png"),url("assets/menu-arrow-1104@2.png"));
+    min-width: 3px;
+    min-height: 7px;
+    margin-right: -5px;
+}
+
+menu menuitem:disabled,
+menu menuitem:disabled * {
+    color: #262624;
+    text-shadow: 0 1px #4c4b46;
+}
+
+menu {
+    padding: 2px 0 4px 0;
+}
