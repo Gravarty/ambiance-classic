@@ -107,7 +107,8 @@
 PanelToplevel.background {
     background-color: @dark_bg_color;
     /* mate-panel ignores -gtk-gradient, so the 11.10 panel gradient
-     * (shade 1.5 -> 1.05) is a bitmap */
+     * (shade 1.5 -> 1.05) is a bitmap; it is wide because mate-panel
+     * stretches it without edge extension (a 1px wide image fades out) */
     background-image: url("assets/panel-gradient.png");
     background-size: 100% 100%;
     background-repeat: no-repeat;
