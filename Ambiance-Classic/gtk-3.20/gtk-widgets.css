@@ -4800,3 +4800,28 @@ notebook header.bottom tab:checked:hover {
     padding-top: 5px;
     background-image: linear-gradient(to bottom, #f7f6f6, #ffffff);
 }
+
+combobox box.horizontal.linked button.combo:not(.x):not(.y),
+combobox box.horizontal.linked button.combo:not(.x):not(.y):hover,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):checked,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):focus {
+    background-image: none;
+    background-color: #cfcfcf;
+    border-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+
+combobox box.linked button.combo * {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+combobox box.linked button.combo box:not(.x):not(.y):not(.z),
+combobox box.linked button.combo widget:not(.x):not(.y):not(.z),
+combobox box.linked button.combo arrow:not(.x):not(.y):not(.z) {
+    background-color: transparent;
+    background-image: none;
+    border-image: none;
+    border-width: 0;
+    box-shadow: none;
+}
