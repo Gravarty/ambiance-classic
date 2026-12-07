@@ -2150,12 +2150,18 @@ scrollbar.horizontal slider:hover {
 }
 
 /* Slider-Zustaende: nur Farben, Geometrie bleibt gleich */
+scrollbar.vertical slider:hover,
+scrollbar.vertical slider:active {
+    min-width: 11px;
+    min-height: 42px;
+    margin: 0px -1px 0px -1px;
+}
+
 scrollbar.vertical slider:hover {
     background-image: url("assets/scrollbar_handle_vertical.png"),
                       -gtk-gradient (linear, left top, right top,
                                      from (shade (@bg_color, 1.2)),
                                      to (shade (@bg_color, 1.02)));
-    border-color: shade (@bg_color, 0.66);
 }
 
 scrollbar.horizontal slider:hover {
@@ -2163,7 +2169,6 @@ scrollbar.horizontal slider:hover {
                       -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@bg_color, 1.2)),
                                      to (shade (@bg_color, 1.02)));
-    border-color: shade (@bg_color, 0.66);
 }
 
 scrollbar.vertical slider:active {
@@ -2171,7 +2176,6 @@ scrollbar.vertical slider:active {
                       -gtk-gradient (linear, left top, right top,
                                      from (shade (@bg_color, 0.86)),
                                      to (shade (@bg_color, 1.0)));
-    border-color: shade (@bg_color, 0.6);
     box-shadow: inset 1px 0 0 0 shade (@bg_color, 0.8);
 }
 
@@ -2180,7 +2184,6 @@ scrollbar.horizontal slider:active {
                       -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@bg_color, 0.86)),
                                      to (shade (@bg_color, 1.0)));
-    border-color: shade (@bg_color, 0.6);
     box-shadow: inset 0 1px 0 0 shade (@bg_color, 0.8);
 }
 
