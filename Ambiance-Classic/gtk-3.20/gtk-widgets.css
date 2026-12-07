@@ -4072,3 +4072,52 @@ flowbox flowboxchild {
 flowbox flowboxchild:selected {
     outline-offset: -2px;
 }
+
+/*****************************************************************
+ * Header bar in selection mode (GTK >= 3.12): bar is filled with *
+ * the suggested colour, as in Adwaita 3.24.53 and Yaru.          *
+ *****************************************************************/
+.selection-mode .titlebar:not(headerbar),
+.selection-mode.titlebar:not(headerbar),
+.selection-mode headerbar,
+headerbar.selection-mode {
+    color: #ffffff;
+    border-color: shade (@suggested_action_bg, 0.85);
+    text-shadow: 0 -1px alpha (black, 0.5);
+    background-color: @suggested_action_bg;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@suggested_action_bg, 1.04)),
+                                     to (shade (@suggested_action_bg, 0.96)));
+    box-shadow: inset 0 1px alpha (white, 0.35);
+}
+
+.selection-mode .titlebar:not(headerbar) button,
+.selection-mode.titlebar:not(headerbar) button,
+.selection-mode headerbar button,
+headerbar.selection-mode button {
+    color: #ffffff;
+    border-image-source: none;
+    border-color: shade (@suggested_action_bg, 0.85);
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@suggested_action_bg, 1.10)),
+                                     to (shade (@suggested_action_bg, 0.90)));
+    text-shadow: 0 -1px alpha (black, 0.5);
+    -gtk-icon-shadow: 0 -1px alpha (black, 0.5);
+}
+
+.selection-mode .titlebar:not(headerbar) button:hover,
+.selection-mode.titlebar:not(headerbar) button:hover,
+.selection-mode headerbar button:hover,
+headerbar.selection-mode button:hover {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@suggested_action_bg, 1.18)),
+                                     to (shade (@suggested_action_bg, 0.98)));
+}
+
+.selection-mode headerbar button.titlebutton,
+.selection-mode .titlebar button.titlebutton,
+headerbar.selection-mode button.titlebutton,
+.titlebar.selection-mode button.titlebutton {
+    text-shadow: 0 -1px alpha (black, 0.5);
+    -gtk-icon-shadow: 0 -1px alpha (black, 0.5);
+}
