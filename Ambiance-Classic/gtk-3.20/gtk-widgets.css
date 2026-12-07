@@ -3936,3 +3936,139 @@ searchbar > revealer > box {
     margin: -6px;
     padding: 6px;
 }
+
+/*****************************************************************
+ * Color chooser swatches (GTK >= 3.16), geometry and borders as *
+ * in Adwaita 3.24.53; add button uses the Ambiance button look. *
+ *****************************************************************/
+colorswatch:drop(active),
+colorswatch {
+    border-style: none;
+}
+
+colorswatch.top {
+    border-top-left-radius: 5.5px;
+    border-top-right-radius: 5.5px;
+}
+
+colorswatch.top overlay {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+colorswatch.bottom {
+    border-bottom-left-radius: 5.5px;
+    border-bottom-right-radius: 5.5px;
+}
+
+colorswatch.bottom overlay {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+colorswatch.left,
+colorswatch:first-child:not(.top) {
+    border-top-left-radius: 5.5px;
+    border-bottom-left-radius: 5.5px;
+}
+
+colorswatch.left overlay,
+colorswatch:first-child:not(.top) overlay {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+colorswatch.right,
+colorswatch:last-child:not(.bottom) {
+    border-top-right-radius: 5.5px;
+    border-bottom-right-radius: 5.5px;
+}
+
+colorswatch.right overlay,
+colorswatch:last-child:not(.bottom) overlay {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+colorswatch.dark {
+    outline-color: rgba(255, 255, 255, 0.6);
+}
+
+colorswatch.dark overlay {
+    color: white;
+}
+
+colorswatch.dark overlay:hover {
+    border-color: rgba(0, 0, 0, 0.8);
+}
+
+colorswatch.light {
+    outline-color: rgba(0, 0, 0, 0.6);
+}
+
+colorswatch.light overlay {
+    color: black;
+}
+
+colorswatch.light overlay:hover {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+colorswatch overlay {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+colorswatch overlay:hover {
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.4),
+                inset 0 -1px rgba(0, 0, 0, 0.2);
+}
+
+colorswatch#add-color-button {
+    border-radius: 5px 5px 0 0;
+}
+
+colorswatch#add-color-button:only-child {
+    border-radius: 5px;
+}
+
+colorswatch#add-color-button overlay {
+    color: @fg_color;
+    border-color: shade (@bg_color, 0.74);
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@button_bg_color, 1.08)),
+                                     color-stop (0.5, @button_bg_color),
+                                     to (shade (@button_bg_color, 0.94)));
+}
+
+colorswatch#add-color-button overlay:hover {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@button_bg_color, 1.16)),
+                                     color-stop (0.5, shade (@button_bg_color, 1.08)),
+                                     to (shade (@button_bg_color, 1.02)));
+}
+
+colorswatch:disabled {
+    opacity: 0.5;
+}
+
+colorswatch:disabled overlay {
+    border-color: rgba(0, 0, 0, 0.6);
+    box-shadow: none;
+}
+
+colorswatch#editor-color-sample {
+    border-radius: 4px;
+}
+
+colorswatch#editor-color-sample overlay {
+    border-radius: 4.5px;
+}
+
+/* flowbox children (GTK >= 3.12) */
+flowbox flowboxchild {
+    padding: 3px;
+}
+
+flowbox flowboxchild:selected {
+    outline-offset: -2px;
+}
