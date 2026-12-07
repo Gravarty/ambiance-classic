@@ -119,6 +119,13 @@ PanelToplevel.background {
     text-shadow: none;
 }
 
+/* the main menu bar lets the panel gradient show through */
+.mate-panel-menu-bar menubar,
+.mate-panel-menu-bar menubar:backdrop {
+    background-color: transparent;
+    background-image: none;
+}
+
 /* workaround to avoid unwanted black frames behind menus if switching compositor on/off */
 .mate-panel-menu-bar .window-frame.csd.popup {
     box-shadow: none;
