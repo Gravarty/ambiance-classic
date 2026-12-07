@@ -752,8 +752,8 @@ treeview.view header button:active {
 
 treeview.view header button {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.06)),
-                                     to (shade (@bg_color, 1.04)));
+                                     from (shade (@bg_color, 1.03)),
+                                     to (shade (@bg_color, 0.97)));
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
@@ -765,8 +765,8 @@ treeview.view header button {
 
 treeview.view header button:backdrop {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.04)),
-                                     to (shade (@bg_color, 1.02)));
+                                     from (shade (@bg_color, 1.01)),
+                                     to (shade (@bg_color, 0.95)));
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.94)),
                                  to (shade (@bg_color, 0.88))) 1;
@@ -776,8 +776,8 @@ treeview.view header button:backdrop {
 
 treeview.view header button:hover {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.13)),
-                                     to (shade (@bg_color, 1.08)));
+                                     from (shade (@bg_color, 1.10)),
+                                     to (shade (@bg_color, 1.04)));
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
@@ -785,8 +785,8 @@ treeview.view header button:hover {
 
 treeview.view header button:hover:backdrop {
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 1.1)),
-                                     to (shade (@bg_color, 1.06)));
+                                     from (shade (@bg_color, 1.08)),
+                                     to (shade (@bg_color, 1.02)));
     border-image: -gtk-gradient (linear, left top, left bottom,
                                  from (shade (@bg_color, 0.99)),
                                  to (shade (@bg_color, 0.9))) 1;
