@@ -4615,3 +4615,26 @@ spinbutton.horizontal button:nth-child(last):focus:hover,
 spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 2px 2px 0;
 }
+
+/* Combobox mit Eingabefeld: Feld und Button getrennt */
+combobox box.horizontal.linked entry.combo:not(.x):not(.y),
+combobox box.horizontal.linked entry.combo:not(.x):not(.y):focus {
+    border-image-width: 10px 12px 10px 12px;
+    border-radius: 8px;
+    border-width: 1px;
+    box-shadow: none;
+    margin: 0 3px 0 0;
+}
+
+combobox box.horizontal.linked button.combo:not(.x):not(.y),
+combobox box.horizontal.linked button.combo:not(.x):not(.y):hover,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):checked,
+combobox box.horizontal.linked button.combo:not(.x):not(.y):focus {
+    border-image-source: -gtk-scaled(url("assets/button.png"),url("assets/button@2.png"));
+    border-image-width: 10px 12px 10px 12px;
+    border-image-slice: 10 12 10 12;
+    border-radius: 8px;
+    border-width: 1px;
+    box-shadow: none;
+    margin: 0;
+}
