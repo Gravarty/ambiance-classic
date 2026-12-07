@@ -4849,7 +4849,8 @@ button:not(.flat):not(.image-button) { padding-top: 6px; }
 radiobutton, checkbutton { padding-top: 2px; padding-bottom: 2px; }
 radiobutton { padding-top: 1px; }
 
-statusbar { margin: 0 -10px -6px -10px; padding: 1px 0; }
+statusbar { margin: 0 -10px 0 -10px; padding: 0; }
+statusbar label { margin-top: -2px; margin-bottom: -2px; }
 
 /* Fokus wie GTK2: gefuellte Box um das Label, kein gestrichelter Rahmen */
 radiobutton:focus, checkbutton:focus { border-color: transparent; }

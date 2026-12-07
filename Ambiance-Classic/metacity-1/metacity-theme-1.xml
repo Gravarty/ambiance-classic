@@ -226,10 +226,10 @@
 
 <!-- Button Trough Left -->
 	<draw_ops name="left_left_background_focused_normal">
-		<image filename="trough_single.png" x="0" y="1" width="object_width" height="object_height"/>
+		<image filename="trough_left.png" x="0" y="1" width="object_width" height="object_height"/>
 	</draw_ops>
 	<draw_ops name="left_left_background_focused_pressed">
-		<image filename="trough_single.png" x="0" y="1" width="object_width" height="object_height"/>
+		<image filename="trough_left.png" x="0" y="1" width="object_width" height="object_height"/>
 	</draw_ops>
 	<draw_ops name="left_middle_background_focused_normal">
 		<image filename="trough_middle.png" x="0" y="1" width="object_width" height="object_height"/>
@@ -244,10 +244,10 @@
 		<image filename="trough_right.png" x="0" y="1" width="object_width" height="object_height"/>
 	</draw_ops>
 	<draw_ops name="left_left_background_unfocused_normal">
-		<image filename="trough_single.png" x="0" y="1" width="object_width" height="object_height"/>
+		<image filename="trough_left.png" x="0" y="1" width="object_width" height="object_height"/>
 	</draw_ops>
 	<draw_ops name="left_left_background_unfocused_pressed">
-		<image filename="trough_single.png" x="0" y="1" width="object_width" height="object_height"/>
+		<image filename="trough_left.png" x="0" y="1" width="object_width" height="object_height"/>
 	</draw_ops>
 	<draw_ops name="left_middle_background_unfocused_normal">
 		<image filename="trough_middle.png" x="0" y="1" width="object_width" height="object_height"/>
