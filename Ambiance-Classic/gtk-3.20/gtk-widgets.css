@@ -4336,9 +4336,9 @@ toolbar {
     padding: 1px;
 }
 
-toolbar button,
-toolbar button:focus,
-toolbar button:backdrop {
+toolbar button.flat,
+toolbar button.flat:focus,
+toolbar button.flat:backdrop {
     padding: 5px;
     min-width: 0;
     min-height: 0;
@@ -4353,7 +4353,20 @@ toolbar button:backdrop {
 }
 
 /* Tastaturfokus: flach pfirsich (im GTK2-Rendering ist das der Fokus-Zustand, nicht der Maus-Hover) */
-toolbar button:focus:not(:disabled):not(:active):not(:checked) {
+/* Normale Buttons/Combos in der Toolbar (kein ToolButton): heller Verlauf wie in GTK2 gemessen */
+toolbar button:not(.flat):not(:disabled):not(:active):not(:checked),
+toolbar button:not(.flat):not(:disabled):not(:active):not(:checked):backdrop {
+    border-image: none;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 4px;
+    border-color: #bdbab6 #b7b3b0 #b0aca8 #b7b3b0;
+    background-image: linear-gradient(to bottom, #fdfdfd 0%, #f5f4f3 38%, #f2f1f0 44%, #e8e7e6 58%, #e5e3e2 66%, #e6e3e0 90%, #e8e7e6 100%);
+    background-color: #e5e3e2;
+    box-shadow: inset 1px 0 #fafaf9, inset -1px 0 #fafaf9, inset 0 -1px #f5f4f3;
+}
+
+toolbar button.flat:focus:not(:disabled):not(:active):not(:checked) {
     border-image: none;
     background-image: none;
     background-color: #f1dbd1;
@@ -4361,7 +4374,7 @@ toolbar button:focus:not(:disabled):not(:active):not(:checked) {
     box-shadow: none;
 }
 
-toolbar button:disabled, toolbar button:disabled:backdrop {
+toolbar button.flat:disabled, toolbar button.flat:disabled:backdrop {
     border-image: none;
     border-color: transparent;
     background-image: none;
@@ -4370,7 +4383,7 @@ toolbar button:disabled, toolbar button:disabled:backdrop {
     text-shadow: none;
 }
 
-toolbar button:hover:not(:disabled) {
+toolbar button.flat:hover:not(:disabled) {
     border-image: none;
     background-image: linear-gradient(to bottom, #ffffff 0%, #fcfcfc 38%, #f5f4f3 65%, #f0efee 85%, #f2f1f0 100%);
     background-color: #ffffff;
@@ -4378,8 +4391,8 @@ toolbar button:hover:not(:disabled) {
     box-shadow: 0 1px #e7e5e4;
 }
 
-toolbar button:active:not(:disabled),
-toolbar button:hover:active:not(:disabled) {
+toolbar button.flat:active:not(:disabled),
+toolbar button.flat:hover:active:not(:disabled) {
     border-image: none;
     background-image: linear-gradient(to bottom, #e9e7e5 0%, #f6f5f4 15%, #efeeeb 50%, #dedcda 85%);
     background-color: #e9e7e5;
@@ -4387,8 +4400,8 @@ toolbar button:hover:active:not(:disabled) {
     box-shadow: none;
 }
 
-toolbar button:checked:not(:disabled),
-toolbar button:checked:hover:not(:disabled) {
+toolbar button.flat:checked:not(:disabled),
+toolbar button.flat:checked:hover:not(:disabled) {
     border-image: none;
     background-image: linear-gradient(to bottom, #f7f6f5 0%, #fefefe 14%, #fcfcfb 45%, #f0efee 85%, #f2f1f0 100%);
     background-color: #fcfcfb;
