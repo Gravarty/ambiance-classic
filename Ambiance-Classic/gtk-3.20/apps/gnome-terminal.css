@@ -7,11 +7,6 @@ vte-terminal.terminal-screen {
     color: #fff;
 }
 
-terminal-screen-container scrollbar:hover,
-terminal-screen-container scrollbar:active {
-    background-color: alpha(@scrollbar_track_color, 0.4);
-    border-radius: 1px;
-}
 
 terminal-screen-container {
     background-color: transparent;

@@ -1918,135 +1918,58 @@ scale.horizontal.fine-tune slider:hover:active {
 scrollbar {
     -GtkScrollbar-has-backward-stepper: 0;
     -GtkScrollbar-has-forward-stepper: 0;
+    border-radius: 20px;
 }
 
-scrollbar slider {
-    background-color: @scrollbar_track_color;
+.scrollbar.trough,
+scrollbar trough {
+    background-image: -gtk-gradient (linear, left top, right top,
+                                     from (shade (@bg_color, 0.9)),
+                                     to (shade (@bg_color, 0.95)));
+    border: 1px solid shade (@bg_color, 0.74);
+    border-radius: 20px;
 }
 
-.scrollbar.vertical slider,
-scrollbar.vertical slider {
-    min-height: 15px;
-    min-width: 5px;
-}
-
-.scrollbar.horizontal.slider,
-scrollbar.horizontal slider {
-    min-width: 15px;
-    min-height: 5px;
-}
-
-.scrollbar.vertical.slider:hover,
-scrollbar.vertical:hover slider {
-    min-width: 10px;
-}
-
-.scrollbar.horizontal.slider:hover,
-scrollbar.horizontal:hover slider {
-    min-height: 10px;
+scrollbar.horizontal trough {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 0.9)),
+                                     to (shade (@bg_color, 0.95)));
 }
 
 .scrollbar.contents,
 scrollbar contents {
     background-color: transparent;
     background-image: none;
-    background-size: 0;
     border: none;
-    border-radius: 0;
-}
-
-.scrollbar.trough,
-scrollbar trough {
-    background-image: none;
-    border: none;
-}
-
-.scrollbar:hover:backdrop,
-.scrollbar.dragging:backdrop,
-scrollbar:hover:backdrop,
-scrollbar.dragging:backdrop {
-    background-color: @backdrop_selected_bg_color;
-}
-
-/* Adding margins, so actual visible size is: width - margin this allows to
- * keep the slider smaller, but keeping few threshold pixels
- */
-.scrollbar.vertical:hover:dir(ltr),
-.scrollbar.vertical:active:dir(ltr),
-scrollbar.vertical:hover:dir(ltr),
-scrollbar.vertical:active:dir(ltr) {
-    margin-left: 2px;
-}
-
-.scrollbar.vertical:hover:dir(rtl),
-.scrollbar.vertical:active:dir(rtl),
-scrollbar.vertical:hover:dir(rtl),
-scrollbar.vertical:active:dir(rtl) {
-    margin-right: 2px;
-}
-
-.scrollbar.horizontal:hover,
-.scrollbar.horizontal:active,
-scrollbar.horizontal:hover,
-scrollbar.horizontal:active {
-    margin-top: 2px;
 }
 
 .scrollbar.slider,
-scrollbar slider {
-    background-color: alpha(@selected_bg_color, 0.8);
-    border-radius: 1px;
-}
-
-.scrollbar.slider:hover,
-.scrollbar.slider:active,
-scrollbar slider:hover,
-scrollbar slider:active {
-    border-radius: 2px;
+scrollbar slider,
+scrollbar.vertical slider,
+scrollbar.vertical slider:hover {
+    background-color: transparent;
+    background-image: url("assets/scrollbar_handle_vertical.png"),
+                      -gtk-gradient (linear, left top, right top,
+                                     from (shade (@bg_color, 1.08)),
+                                     to (shade (@bg_color, 0.92)));
+    background-position: center, 0 0;
+    background-repeat: no-repeat, repeat;
+    border: 1px solid shade (@bg_color, 0.74);
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px shade (@bg_color, 1.1);
     margin: 0;
+    min-width: 11px;
+    min-height: 15px;
 }
 
-/* Adding margins, so actual visible size is: -GtkRange-slider-width - margin
- * this allows to define some kind of proximity effect also on mouse-enter
- */
-.scrollbar.vertical:dir(ltr):not(:hover):not(.dragging),
-scrollbar.vertical:dir(ltr):not(:hover):not(.dragging) {
-    margin-left: 7px;
-}
-
-.scrollbar.vertical:dir(rtl):not(:hover):not(.dragging),
-scrollbar.vertical:dir(rtl):not(:hover):not(.dragging) {
-    margin-right: 7px;
-}
-
-.scrollbar.horizontal:not(:hover):not(.dragging),
-scrollbar.horizontal:not(:hover):not(.dragging) {
-    margin-top: 7px;
-}
-
-.scrollbar.slider:hover,
-scrollbar slider:hover {
-    background-color: alpha(@selected_bg_color, 0.85);
-}
-
-.scrollbar.slider:active,
-scrollbar slider:active {
-    background-color: @selected_bg_color;
-}
-
-.scrollbar.slider:backdrop,
-scrollbar slider:backdrop {
-    background-color: alpha(@backdrop_filling_bg, 0.8);
-}
-
-.scrollbar.slider:hover:backdrop,
-scrollbar slider:hover:backdrop {
-    background-color: alpha(@backdrop_filling_bg, 0.85);
-}
-
-.scrollbar.slider:active:backdrop,
-scrollbar slider:active:backdrop {
-    background-color: @backdrop_filling_bg;
+scrollbar.horizontal slider,
+scrollbar.horizontal slider:hover {
+    background-image: url("assets/scrollbar_handle.png"),
+                      -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 1.08)),
+                                     to (shade (@bg_color, 0.92)));
+    min-width: 15px;
+    min-height: 11px;
 }
 
 /*******************
