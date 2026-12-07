@@ -4809,10 +4809,7 @@ combobox box.linked entry.combo + button.combo arrow:not(.x):not(.y):not(.z) {
 }
 
 /* button: Hoehe/Textlage wie GTK2 */
-button:not(.flat):not(.image-button):not(.titlebutton):not(.combo) { padding-top: 6px; }
-
-/* Combo: GTK3-Zellenansicht ist 2px hoeher als in GTK2 (21 statt 19) - Padding gleicht aus, Hoehe 32 wie GTK2 */
-combobox button.combo { padding-top: 5px; padding-bottom: 4px; }
+button:not(.flat):not(.image-button):not(.titlebutton) { padding-top: 6px; }
 
 /* Pfadleiste (Caja-Widget hat die Klasse caja-pathbar, nicht path-bar): alle Pfad-Buttons gleich hoch -
    sonst macht ein Button ohne Symbol (z.B. "home") die ganze Leiste 1px hoeher */
