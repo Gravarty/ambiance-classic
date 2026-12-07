@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Ambiance-Classic
+Comment=Ubuntu Ambiance theme (11.10)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Ambiance-Classic
+MetacityTheme=Ambiance-Classic
+IconTheme=Humanity-Classic
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:
