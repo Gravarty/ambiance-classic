@@ -4825,3 +4825,6 @@ combobox box.linked button.combo arrow:not(.x):not(.y):not(.z) {
     border-width: 0;
     box-shadow: none;
 }
+
+/* button: Hoehe/Textlage wie GTK2 */
+button:not(.flat):not(.image-button) { padding-top: 6px; }
