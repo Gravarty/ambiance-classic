@@ -4527,3 +4527,15 @@ combobox:disabled cellview {
 combobox arrow:disabled {
     opacity: 0.45;
 }
+
+spinbutton,
+spinbutton:hover,
+spinbutton:focus,
+spinbutton:backdrop {
+    background-color: #ffffff;
+}
+
+spinbutton:disabled,
+spinbutton:disabled:backdrop {
+    background-color: transparent;
+}
