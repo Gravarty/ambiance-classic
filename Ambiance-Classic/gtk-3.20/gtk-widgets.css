@@ -841,7 +841,7 @@ GdMainIconView.content-view {
 entry {
     background-image: none;
     background-color: @base_color;
-    padding: 5px 7px;
+    padding: 4px 7px 5px 7px;
 
     color: @text_color;
 
@@ -4637,4 +4637,23 @@ combobox box.horizontal.linked button.combo:not(.x):not(.y):focus {
     border-width: 1px;
     box-shadow: none;
     margin: 0;
+}
+
+spinbutton.horizontal button {
+    padding: 2px 6px 3px 6px;
+}
+
+combobox box.horizontal.linked entry.combo:not(.x):not(.y) {
+    padding-top: 5px;
+    padding-bottom: 6px;
+}
+spinbutton.horizontal entry,
+spinbutton.horizontal entry:focus,
+spinbutton.horizontal entry:active {
+    border-image: none;
+    border-width: 0 1px 0 0;
+    border-radius: 0;
+    border-color: transparent #c8c5c2 transparent transparent;
+    box-shadow: none;
+    background-color: transparent;
 }
