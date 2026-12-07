@@ -2890,10 +2890,20 @@ headerbar button:disabled,
     color: @dark_fg_color;
 }
 
-/* 14.04: toolbar buttons keep the default button padding */
+/* 14.04: toolbar and header bar buttons keep the default button padding */
 .primary-toolbar button,
+headerbar button:not(.titlebutton),
+headerbar button:not(.titlebutton):disabled,
 .primary-toolbar button.flat:hover {
     padding: 5px 6px;
+}
+
+/* GTK 3.24 Adwaita: same vertical margin for entries and buttons in a header bar */
+headerbar entry,
+headerbar spinbutton,
+headerbar button:not(.titlebutton) {
+    margin-top: 6px;
+    margin-bottom: 6px;
 }
 
 .primary-toolbar button,
