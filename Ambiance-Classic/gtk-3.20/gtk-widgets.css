@@ -3838,7 +3838,7 @@ list row:selected:backdrop,
 
 /*****************************************************************
  * GTK >= 3.20 style classes and nodes that Ambiance never had.  *
- * Geometry and typography as in Yaru 24.04 (gtk-3.20 branch).   *
+ * Same rules in Adwaita 3.24.53 and Yaru (Nov 2026).             *
  *****************************************************************/
 .large-title { font-weight: 300; font-size: 24pt; }
 .title-1 { font-weight: 800; font-size: 20pt; }
@@ -3877,22 +3877,4 @@ searchbar > revealer > box,
 searchbar > revealer > box {
     margin: -6px;
     padding: 6px;
-}
-
-/* message dialog buttons are separate buttons, not a linked group (Yaru) */
-messagedialog.background:not(.csd) .dialog-action-area button {
-    margin: 4px;
-    margin-bottom: 6px;
-    border-width: 1px;
-    border-radius: 8px;
-    border-image-width: 10px 12px 10px 12px;
-    box-shadow: none;
-}
-
-messagedialog.background:not(.csd) .dialog-action-area button:first-child {
-    margin-left: 6px;
-}
-
-messagedialog.background:not(.csd) .dialog-action-area button:last-child {
-    margin-right: 6px;
 }
