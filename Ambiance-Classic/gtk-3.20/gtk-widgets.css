@@ -1503,6 +1503,61 @@ notebook header.bottom tab:checked:hover {
     border-color: shade(@bg_color, 0.95);
 }
 
+/* Inactive tabs: 11.04 Murrine look (gradient + border + rounded corners),
+   measured on the GTK2 Ambiance 11.04 theme for the top tab bar and mirrored
+   for the other positions. */
+notebook header.top tab:not(:checked) {
+    margin-top: 2px;
+    background-image: linear-gradient(to bottom,
+                                      shade(@bg_color, 1.0),
+                                      shade(@bg_color, 0.98) 50%,
+                                      shade(@bg_color, 0.905));
+    border-image: none;
+    border-style: solid;
+    border-width: 1px 1px 0 1px;
+    border-color: shade(@bg_color, 0.82);
+    border-radius: 4px 4px 0 0;
+}
+
+notebook header.bottom tab:not(:checked) {
+    margin-bottom: 2px;
+    background-image: linear-gradient(to top,
+                                      shade(@bg_color, 1.0),
+                                      shade(@bg_color, 0.98) 50%,
+                                      shade(@bg_color, 0.905));
+    border-image: none;
+    border-style: solid;
+    border-width: 0 1px 1px 1px;
+    border-color: shade(@bg_color, 0.82);
+    border-radius: 0 0 4px 4px;
+}
+
+notebook header.left tab:not(:checked) {
+    margin-left: 2px;
+    background-image: linear-gradient(to right,
+                                      shade(@bg_color, 1.0),
+                                      shade(@bg_color, 0.98) 50%,
+                                      shade(@bg_color, 0.905));
+    border-image: none;
+    border-style: solid;
+    border-width: 1px 0 1px 1px;
+    border-color: shade(@bg_color, 0.82);
+    border-radius: 4px 0 0 4px;
+}
+
+notebook header.right tab:not(:checked) {
+    margin-right: 2px;
+    background-image: linear-gradient(to left,
+                                      shade(@bg_color, 1.0),
+                                      shade(@bg_color, 0.98) 50%,
+                                      shade(@bg_color, 0.905));
+    border-image: none;
+    border-style: solid;
+    border-width: 1px 1px 1px 0;
+    border-color: shade(@bg_color, 0.82);
+    border-radius: 0 4px 4px 0;
+}
+
 notebook header tab:checked:backdrop,
 notebook header tab:checked:hover:backdrop {
     background-image: none;
