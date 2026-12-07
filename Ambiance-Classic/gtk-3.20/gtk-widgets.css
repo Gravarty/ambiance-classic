@@ -2023,7 +2023,6 @@ scrollbar.horizontal button.up:hover,
 scrollbar.horizontal button.up:active,
 scrollbar.horizontal button.up:disabled,
 scrollbar.horizontal button.up:backdrop {
-    border-right-width: 1px;
     border-radius: 20px 0 0 20px;
 }
 
@@ -2032,7 +2031,6 @@ scrollbar.horizontal button.down:hover,
 scrollbar.horizontal button.down:active,
 scrollbar.horizontal button.down:disabled,
 scrollbar.horizontal button.down:backdrop {
-    border-left-width: 1px;
     border-radius: 0 20px 20px 0;
 }
 
@@ -2054,7 +2052,6 @@ scrollbar.vertical button.up:hover,
 scrollbar.vertical button.up:active,
 scrollbar.vertical button.up:disabled,
 scrollbar.vertical button.up:backdrop {
-    border-bottom-width: 1px;
     border-radius: 20px 20px 0 0;
 }
 
@@ -2063,7 +2060,6 @@ scrollbar.vertical button.down:hover,
 scrollbar.vertical button.down:active,
 scrollbar.vertical button.down:disabled,
 scrollbar.vertical button.down:backdrop {
-    border-top-width: 1px;
     border-radius: 0 0 20px 20px;
 }
 
@@ -2091,8 +2087,15 @@ scrollbar.horizontal contents {
 scrollbar trough {
     background-color: transparent;
     background-image: none;
-    border: none;
+    border: 1px solid shade (@bg_color, 0.74);
+    border-radius: 20px;
 }
+
+scrollbar.horizontal trough { margin: -1px 0; }
+scrollbar.vertical trough { margin: 0 -1px; }
+
+scrollbar.horizontal button { min-height: 11px; }
+scrollbar.vertical button { min-width: 11px; }
 
 .scrollbar.slider,
 scrollbar slider,
