@@ -8,5 +8,5 @@ Encoding=UTF-8
 GtkTheme=Ambiance-Classic
 MetacityTheme=Ambiance-Classic
 IconTheme=Ubuntu-Mono-Dark-Classic
-CursorTheme=DMZ-White
+CursorTheme=Ambiance-Cursor-White
 ButtonLayout=close,minimize,maximize:
