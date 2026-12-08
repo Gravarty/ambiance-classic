@@ -334,6 +334,7 @@ combobox:first-child entry + box.linked button:dir(rtl) {
 combobox:only-child entry + box.linked button:dir(rtl) {
     border-image-width: 10px 12px 10px 12px;
     border-radius: 8px;
+    border-width: 1px;
 }
 
 .horizontal.linked entry:first-child:focus {
@@ -4598,18 +4599,9 @@ spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 2px 2px 0;
 }
 
-/* Combobox ohne Eingabefeld: Randbreite in allen Zustaenden gleich (.linked button setzt sonst 0 links/rechts,
-   dann wird der Button beim Oeffnen des Menues 2px schmaler und alles rechts davon rutscht) */
-combobox box.horizontal.linked button.combo:not(.x):not(.y),
-combobox box.horizontal.linked button.combo:not(.x):not(.y):hover,
-combobox box.horizontal.linked button.combo:not(.x):not(.y):checked,
-combobox box.horizontal.linked button.combo:not(.x):not(.y):focus {
-    border-width: 1px;
-}
-
 /* Combobox mit Eingabefeld: Feld und Button getrennt */
-combobox box.horizontal.linked entry.combo:not(.x):not(.y),
-combobox box.horizontal.linked entry.combo:not(.x):not(.y):focus {
+combobox box.horizontal.linked entry.combo,
+combobox box.horizontal.linked entry.combo:focus {
     border-image-width: 10px 12px 10px 12px;
     border-radius: 8px;
     border-width: 1px;
@@ -4617,10 +4609,10 @@ combobox box.horizontal.linked entry.combo:not(.x):not(.y):focus {
     margin: 0 3px 0 0;
 }
 
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y),
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):hover,
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):checked,
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):focus {
+combobox box.horizontal.linked entry.combo + button.combo,
+combobox box.horizontal.linked entry.combo + button.combo:hover,
+combobox box.horizontal.linked entry.combo + button.combo:checked,
+combobox box.horizontal.linked entry.combo + button.combo:focus {
     border-image-source: -gtk-scaled(url("assets/button.png"),url("assets/button@2.png"));
     border-image-width: 10px 12px 10px 12px;
     border-image-slice: 10 12 10 12;
@@ -4634,7 +4626,7 @@ spinbutton.horizontal button {
     padding: 2px 6px 3px 6px;
 }
 
-combobox box.horizontal.linked entry.combo:not(.x):not(.y) {
+combobox box.horizontal.linked entry.combo {
     padding-top: 5px;
     padding-bottom: 6px;
 }
@@ -4774,13 +4766,14 @@ scale.vertical slider:disabled {
     background-image: -gtk-scaled(url("assets/slider-vertical-disabled-1104.png"),url("assets/slider-vertical-disabled-1104@2.png"));
 }
 
-/* 11.04: Notebook-Seitenflaeche heller als Fenster */
-notebook:not(.x):not(.y) {
+/* 11.04: Notebook-Seitenflaeche heller als Fenster (.frame setzt background: none, daher auch notebook.frame) */
+notebook,
+notebook.frame {
     background-color: #f7f6f6;
     background-image: none;
 }
 
-notebook:not(.x):not(.y) > header {
+notebook > header {
     background-color: @bg_color;
 }
 
@@ -4792,9 +4785,9 @@ notebook header.bottom tab:checked:hover {
     background-image: linear-gradient(to bottom, #f7f6f6, #ffffff);
 }
 
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y),
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):hover,
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):focus {
+combobox box.horizontal.linked entry.combo + button.combo,
+combobox box.horizontal.linked entry.combo + button.combo:hover,
+combobox box.horizontal.linked entry.combo + button.combo:focus {
     background-image: none;
     /* GTK3 zeichnet die Mitte des border-image nicht (fill wird ignoriert): sie ist der Hintergrund,
        hier die Mittelpixel-Farbe des Assets */
@@ -4803,8 +4796,8 @@ combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):focus 
 }
 
 /* gedrueckt/Menue offen: eigener Zustand der GTK2-Engine (Normal, Hover und Deaktiviert sehen dort gleich aus) */
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):active,
-combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):checked {
+combobox box.horizontal.linked entry.combo + button.combo:active,
+combobox box.horizontal.linked entry.combo + button.combo:checked {
     background-image: none;
     background-color: #e7e7e7;
     border-image: -gtk-scaled(url("assets/combobox-entry-button-active.png"),url("assets/combobox-entry-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
@@ -4816,9 +4809,9 @@ combobox box.linked entry.combo + button.combo * {
     box-shadow: none;
 }
 
-combobox box.linked entry.combo + button.combo box:not(.x):not(.y):not(.z),
-combobox box.linked entry.combo + button.combo widget:not(.x):not(.y):not(.z),
-combobox box.linked entry.combo + button.combo arrow:not(.x):not(.y):not(.z) {
+combobox box.linked entry.combo + button.combo box,
+combobox box.linked entry.combo + button.combo widget,
+combobox box.linked entry.combo + button.combo arrow {
     background-color: transparent;
     background-image: none;
     border-image: none;
@@ -4874,119 +4867,83 @@ progressbar.vertical trough progress {
 /* Hover: rosa Flaeche hinter Check/Radio wie GTK2 */
 checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
 
-/* Buttons innerhalb eines Notebooks: GTK2 gibt ihnen den helleren Stil "notebook_button".
+/* Heller Button-Stil "notebook_button" der GTK2-Engine: GTK2 gibt ihn allen Buttons in einem Notebook und in
+   Toolbars. Betrifft Buttons im Notebook, die Pfadleiste und die Leiste darueber (Seitenleisten-Titel "Orte", Stift).
    Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 11.04) exportiert; die Mitte des border-image
-   zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo) {
+   zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets).
+   Flache Buttons bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo),
+.caja-pathbar button:not(.flat),
+.path-bar button:not(.flat),
+.caja-navigation-window paned box > button:not(.flat) {
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):hover {
+notebook > stack button:not(.up):not(.down):not(.combo):hover,
+.caja-pathbar button:hover,
+.path-bar button:hover,
+.caja-navigation-window paned box > button:hover {
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus {
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus,
+.caja-pathbar button:not(.flat):focus,
+.path-bar button:not(.flat):focus,
+.caja-navigation-window paned box > button:not(.flat):focus {
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus:hover {
+notebook > stack button:not(.up):not(.down):not(.combo):focus:hover,
+.caja-pathbar button:focus:hover,
+.path-bar button:focus:hover,
+.caja-navigation-window paned box > button:focus:hover {
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active {
+notebook > stack button:not(.up):not(.down):not(.combo):active,
+notebook > stack button:not(.up):not(.down):not(.combo):active:hover,
+notebook > stack button:not(.up):not(.down):not(.combo):active:focus,
+notebook > stack button:not(.up):not(.down):not(.combo):active:focus:hover,
+notebook > stack button:not(.up):not(.down):not(.combo):checked,
+notebook > stack button:not(.up):not(.down):not(.combo):checked:hover,
+notebook > stack button:not(.up):not(.down):not(.combo):checked:focus,
+notebook > stack button:not(.up):not(.down):not(.combo):checked:focus:hover,
+.caja-pathbar button:active,
+.caja-pathbar button:active:hover,
+.caja-pathbar button:active:focus,
+.caja-pathbar button:active:focus:hover,
+.caja-pathbar button:checked,
+.caja-pathbar button:checked:hover,
+.caja-pathbar button:checked:focus,
+.caja-pathbar button:checked:focus:hover,
+.path-bar button:active,
+.path-bar button:active:hover,
+.path-bar button:active:focus,
+.path-bar button:active:focus:hover,
+.path-bar button:checked,
+.path-bar button:checked:hover,
+.path-bar button:checked:focus,
+.path-bar button:checked:focus:hover,
+.caja-navigation-window paned box > button:active,
+.caja-navigation-window paned box > button:active:hover,
+.caja-navigation-window paned box > button:active:focus,
+.caja-navigation-window paned box > button:active:focus:hover,
+.caja-navigation-window paned box > button:checked,
+.caja-navigation-window paned box > button:checked:hover,
+.caja-navigation-window paned box > button:checked:focus,
+.caja-navigation-window paned box > button:checked:focus:hover {
     background-image: none;
     background-color: #e9e7e6;
     border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked {
-    background-image: none;
-    background-color: #e9e7e6;
-    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-/* gedrueckt/umgeschaltet gewinnt auch bei gleichzeitigem Hover und Fokus */
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:hover,
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:focus,
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:focus:hover,
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:hover,
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:focus,
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:focus:hover {
-    background-image: none;
-    background-color: #e9e7e6;
-    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled {
-    background-image: none;
-    background-color: #f2f1f0;
-    border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-
-/* Pfadleiste und Leiste darueber (Seitenleisten-Titel "Orte", Stift): GTK2 gibt allen Buttons dort den hellen Stil
-   "notebook_button" (die Leisten liegen dort in einer Toolbar). Dieselben Assets wie bei Buttons im Notebook.
-   Flache Buttons (Orte, Schliessen) bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
-.caja-pathbar button:not(.flat):not(.x):not(.y),
-.path-bar button:not(.flat):not(.x):not(.y),
-.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y) {
-    background-image: none;
-    background-color: #f2f1ef;
-    border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-.caja-pathbar button:not(.x):not(.y):hover,
-.path-bar button:not(.x):not(.y):hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):hover {
-    background-image: none;
-    background-color: #fbfbf9;
-    border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-.caja-pathbar button:not(.flat):not(.x):not(.y):focus,
-.path-bar button:not(.flat):not(.x):not(.y):focus,
-.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y):focus {
-    background-image: none;
-    background-color: #f2f1ef;
-    border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-.caja-pathbar button:not(.x):not(.y):focus:hover,
-.path-bar button:not(.x):not(.y):focus:hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):focus:hover {
-    background-image: none;
-    background-color: #fbfbf9;
-    border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-.caja-pathbar button:not(.x):not(.y):active,
-.caja-pathbar button:not(.x):not(.y):active:hover,
-.caja-pathbar button:not(.x):not(.y):active:focus,
-.caja-pathbar button:not(.x):not(.y):active:focus:hover,
-.caja-pathbar button:not(.x):not(.y):checked,
-.caja-pathbar button:not(.x):not(.y):checked:hover,
-.caja-pathbar button:not(.x):not(.y):checked:focus,
-.caja-pathbar button:not(.x):not(.y):checked:focus:hover,
-.path-bar button:not(.x):not(.y):active,
-.path-bar button:not(.x):not(.y):active:hover,
-.path-bar button:not(.x):not(.y):active:focus,
-.path-bar button:not(.x):not(.y):active:focus:hover,
-.path-bar button:not(.x):not(.y):checked,
-.path-bar button:not(.x):not(.y):checked:hover,
-.path-bar button:not(.x):not(.y):checked:focus,
-.path-bar button:not(.x):not(.y):checked:focus:hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):active,
-.caja-navigation-window paned box > button:not(.x):not(.y):active:hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):active:focus,
-.caja-navigation-window paned box > button:not(.x):not(.y):active:focus:hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):checked,
-.caja-navigation-window paned box > button:not(.x):not(.y):checked:hover,
-.caja-navigation-window paned box > button:not(.x):not(.y):checked:focus,
-.caja-navigation-window paned box > button:not(.x):not(.y):checked:focus:hover {
-    background-image: none;
-    background-color: #e9e7e6;
-    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
-}
-.caja-pathbar button:not(.flat):not(.x):not(.y):disabled,
-.path-bar button:not(.flat):not(.x):not(.y):disabled,
-.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y):disabled {
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled,
+.caja-pathbar button:not(.flat):disabled,
+.path-bar button:not(.flat):disabled,
+.caja-navigation-window paned box > button:not(.flat):disabled {
     background-image: none;
     background-color: #f2f1f0;
     border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
