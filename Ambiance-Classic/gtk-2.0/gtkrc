@@ -3,7 +3,6 @@ gtk-color-scheme = "base_color:#ffffff\nfg_color:#4c4c4c\ntooltip_fg_color:#ffff
 gtk-icon-sizes = "panel-menu=22,22:gtk-button=16,16"
 
 gtk-auto-mnemonics = 1
-gtk-alternative-sort-arrows = 1
 
 style "default" {
 	xthickness = 1
@@ -12,6 +11,7 @@ style "default" {
 	#######################
 	# Style Properties
 	#######################
+	GtkWidget::new-tooltip-style = 1
 	GtkButton::child-displacement-x = 1
 	GtkButton::child-displacement-y = 1
 	GtkButton::default-border = { 0, 0, 0, 0 }
@@ -35,11 +35,7 @@ style "default" {
 	GtkScrollbar::slider-width = 13
 	GtkScrollbar::min-slider-length = 31
 
-        GtkScrolledWindow::scrollbar-spacing   = 0
-        GtkScrolledWindow::scrollbars-within-bevel = 0
-
 	GtkMenuBar::internal-padding = 0
-	GtkMenuBar::shadow-type = GTK_SHADOW_NONE
 	GtkExpander::expander-size = 11
 	GtkToolbar::internal-padding = 1
 	GtkToolbar::shadow-type = GTK_SHADOW_NONE
@@ -112,7 +108,7 @@ style "default" {
 		colorize_scrollbar = FALSE
 		menubaritemstyle = 1
 		menubarstyle = 1
-		menustyle = 0
+		menustyle = 2
 		focusstyle = 3
 		handlestyle = 1
 		sliderstyle = 3
@@ -125,26 +121,26 @@ style "default" {
 style "dark"
 {
 	color["bg_color_dark"] 	= "#3c3b37"
-	color["fg_color_dark"] 	= "#dfdbd2"
-	color["selected_fg_color_dark"] = "#ffffff"
+  	color["fg_color_dark"] 	= "#dfdbd2"
+  	color["selected_fg_color_dark"] = "#ffffff"
 
-	fg[NORMAL]        = @fg_color_dark
+  	fg[NORMAL]        = @fg_color_dark
 	fg[PRELIGHT]	  = shade (1.15, @fg_color_dark)
 	fg[ACTIVE]	  = @fg_color_dark
 	fg[SELECTED]	  = @selected_fg_color_dark
 	fg[INSENSITIVE]	  = shade (0.5, @fg_color_dark)
   
 	bg[NORMAL]        = @bg_color_dark
-	bg[ACTIVE]	  = shade (0.8, @bg_color_dark)
-	bg[SELECTED]      = @selected_bg_color
-	bg[PRELIGHT]      = shade (1.0, "#4D4C48")
-	bg[INSENSITIVE]   = shade (0.85, @bg_color_dark)
+ 	bg[ACTIVE]	  = shade (0.8, @bg_color_dark)
+  	bg[SELECTED]      = @selected_bg_color
+ 	bg[PRELIGHT]      = shade (1.0, "#4D4C48")
+  	bg[INSENSITIVE]   = shade (0.85, @bg_color_dark)
   	
 	text[NORMAL]      = @fg_color_dark
 	text[PRELIGHT]	  = shade (1.15, @fg_color_dark)
 	text[SELECTED]	  = @selected_fg_color_dark
-	text[ACTIVE]      = @fg_color_dark
-	text[INSENSITIVE] = mix (0.5, @bg_color, @bg_color_dark)
+  	text[ACTIVE]      = @fg_color_dark
+  	text[INSENSITIVE] = mix (0.5, @bg_color, @bg_color_dark)
 }
 
 style "wide" {
@@ -171,54 +167,46 @@ style "vscale" {
 style "hscale" {
 }
 
-#style "button" {
-#	xthickness = 3
-#	ythickness = 3
-#
-#	bg[NORMAL] = shade (1.07, "#cdcdcd")
-#	bg[PRELIGHT] = shade (1.09, "#cdcdcd")
-#	bg[ACTIVE] = shade (1.0, "#cdcdcd")
-#	bg[INSENSITIVE] = mix (0.25, @bg_color, "#e2e1e1")
-#	fg[INSENSITIVE] = "#9c9c9c"
-#
-#	engine "murrine" {
-#		#contrast = 1.0
-#		border_shades = {1.04, 0.82}
-#		reliefstyle = 5
-#		shadow_shades = {1.02, 1.1}
-#		textstyle = 1
-#		glowstyle = 5
-#		glow_shade = 1.1
-#		#text_shade = 1.04
-#	}
-#}
-
 style "button" {
-
 	xthickness = 3
 	ythickness = 3
 
-	bg[NORMAL] = shade (1.03, @bg_color)
-	bg[PRELIGHT] = shade (1.06, @bg_color)
-	bg[ACTIVE] = shade (0.96, @bg_color)
-	bg[INSENSITIVE] = @bg_color
+	bg[NORMAL] = "#cdcdcd"
+	bg[PRELIGHT] = shade (1.04, "#cdcdcd")
+	bg[ACTIVE] = shade (0.96, "#cdcdcd")
+	bg[INSENSITIVE] = mix (0.25, @bg_color, "#e2e1e1")
 	fg[INSENSITIVE] = "#9c9c9c"
 
 	engine "murrine" {
 		#contrast = 1.0
+		border_shades = {1.0, 0.9}
 		textstyle = 1
-		border_shades = {1.01, 0.8}
-		reliefstyle = 0
-		shadow_shades = {1.0, 1.1}
+		glowstyle = 5
+		glow_shade = 1.1
+		#text_shade = 1.04
+	}
+}
+
+style "notebook_button" {
+
+	xthickness = 3
+	ythickness = 3
+
+	bg[NORMAL] = @bg_color
+	bg[PRELIGHT] = shade (1.04, @bg_color)
+	bg[ACTIVE] = shade (0.96, @bg_color)
+	bg[INSENSITIVE] = @bg_color
+
+	engine "murrine" {
+		#contrast = 1.0
+		textstyle = 1
+		border_shades = {0.95, 0.88}
 		glowstyle = 5
 		glow_shade = 1.02
 		lightborder_shade = 1.32
 #		lightborderstyle = 0
 		#text_shade = 1.04
 	}
-}
-
-style "notebook_button" = "button" {
 }
 
 style "spinbutton" = "notebook_button" {
@@ -259,9 +247,8 @@ style "vscrollbar" {
 
 style "overlay_scrollbar"
 {
-	bg[SELECTED] = shade (1.0, @selected_bg_color)
-	bg[INSENSITIVE] = shade (0.85, @bg_color)
-	bg[ACTIVE] = shade (0.6, @bg_color)
+	base[SELECTED] = shade (1.0, @selected_bg_color)
+	base[INSENSITIVE] = shade (0.85, @bg_color)
 }
 
 style "scale" = "button" {
@@ -326,7 +313,7 @@ style "menubar" = "dark" {
 		textstyle = 2
 		text_shade = 0.33
 		gradient_shades = {1.0, 1.0, 1.0, 1.0}
-		lightborder_shade = 1.0
+		lightborder_shade = 1.23
 	}
 }
 
@@ -334,7 +321,6 @@ style "toolbar" {
 	engine "murrine" {
 		textstyle = 1
 		text_shade = 1.32
-		lightborder_shade = 1.0
 	}
 }
 
@@ -346,6 +332,10 @@ style "toolbar-button" = "notebook_button" {
 style "menu" = "dark" {
 	xthickness = 0
 	ythickness = 0
+
+	bg[NORMAL] = "#43423f"
+	bg[INSENSITIVE] = "#43423f"
+	fg[INSENSITIVE]   = shade (0.54, "#43423f")
 
 	engine "murrine"
 	{
@@ -531,10 +521,6 @@ style "nautilus_location" {
 	bg[NORMAL]  = mix (0.60, shade (1.05, @bg_color), @selected_bg_color)
 }
 
-style "caja_location" {
-        bg[NORMAL]  = mix (0.60, shade (1.05, @bg_color), @selected_bg_color)
-}
-
 style "calendar" {
 	xthickness = 0
 	ythickness = 0
@@ -569,6 +555,15 @@ style "text_is_fg_color_workaround" {
 	text[SELECTED]    = @selected_fg_color
 	text[ACTIVE]      = @fg_color
 	text[INSENSITIVE] = darker (@bg_color)
+}
+
+# Workaround style for menus where the text color is used instead of the fg color.
+style "menuitem_text_is_fg_color_workaround" {
+	text[NORMAL]        = "#dfd8c8"
+	text[PRELIGHT]      = @selected_fg_color
+	text[SELECTED]      = @selected_fg_color
+	text[ACTIVE]        = @fg_color
+	text[INSENSITIVE]   = "#99958b"
 }
 
 # Workaround style for places where the fg color is used instead of the text color.
@@ -665,8 +660,7 @@ widget_class "*.<GtkList>.<GtkButton>.*<GtkLabel>" style "treeview_header"
 widget_class "*.<GtkCList>.<GtkButton>.*<GtkLabel>" style "treeview_header"
 
 # Overlay scrollbar
-widget_class "*<OsScrollbar>" style "overlay_scrollbar"
-widget_class "*<OsThumb>" style "overlay_scrollbar"
+widget_class "*<GtkScrolledWindow>*<OsScrollbar>" style "overlay_scrollbar"
 
 # The window of the tooltip is called "gtk-tooltip"
 ##################################################################
@@ -691,20 +685,18 @@ widget_class "*.ETree.ECanvas" style "treeview_header"
 # ToDo: A more generic approach for all applications that have a widget like this.
 widget "*.nautilus-extra-view-widget" style : highest "nautilus_location"
 
-# Special case the caja-extra-view-widget
-# ToDo: A more generic approach for all applications that have a widget like this.
-widget "*.caja-extra-view-widget" style : highest "caja_location"
-
 # Work around for http://bugzilla.gnome.org/show_bug.cgi?id=382646
 # Note that this work around assumes that the combobox is _not_ in appears-as-list mode.
 widget_class "*.<GtkComboBox>.<GtkCellView>" style "text_is_fg_color_workaround"
+# This is the part of the workaround that fixes the menus
+widget "*.gtk-combobox-popup-menu.*" style "menuitem_text_is_fg_color_workaround"
 
 # Work around the usage of GtkLabel inside GtkListItems to display text.
 # This breaks because the label is shown on a background that is based on the base color.
 widget_class "*<GtkListItem>*" style "fg_is_text_color_workaround"
 # GtkCList also uses the fg color to draw text on top of the base colors.
 widget_class "*<GtkCList>" style "fg_is_text_color_workaround"
-# Nautilus/Caja when renaming files, and maybe other places.
+# Nautilus when renaming files, and maybe other places.
 widget_class "*<EelEditableLabel>" style "fg_is_text_color_workaround"
 # Work around for ubuntu's lucid sound indicator
 widget "ido-offscreen-scale" style "soundfix"
@@ -714,26 +706,13 @@ widget "*IdoEntryMenuItem*" style "wide"
 # See the documentation of the style.
 widget_class "EShellWindow.GtkVBox.BonoboDock.BonoboDockBand.BonoboDockItem*" style "evo_new_button_workaround"
 
-# Various performance fixes if murrine textstyle is on by default in the theme.
-style "performance-fix" {
- engine "murrine" {
-   textstyle = 0
-   contrast = 0.5
- }
-}
-
-widget_class "*gtkmm__GtkWindow*"  style "performance-fix" # Inkscape
-widget_class "*GimpDisplayShell*"  style "performance-fix" # Gimp
-widget_class "*GimpToolbox*"   style "performance-fix"
-widget_class "*GimpMenuDock*"    style "performance-fix"
-widget "*OOoFixed*"          style "performance-fix" # Openoffice/Libreoffice
-widget_class "*MozContainer*"    style "performance-fix" # Firefox (Not sure if this one does anything though.)
-
 # Includes
 #include "apps/banshee.rc"
 include "apps/chromium.rc"
 include "apps/ff.rc"
+include "apps/gedit.rc"
+include "apps/gnome-panel.rc"
 include "apps/gnome-terminal.rc"
 include "apps/nautilus.rc"
 include "apps/caja.rc"
-include "apps/mate-panel.rc"
+include "apps/ubuntuone.rc"
