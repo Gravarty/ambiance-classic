@@ -4925,54 +4925,68 @@ notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled {
     border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
 
-/* Pfadleiste: GTK2 gibt den Buttons den hellen Stil "notebook_button" (Pfadleiste liegt dort in einer Toolbar).
-   Dieselben Assets wie bei Buttons im Notebook. */
+/* Pfadleiste und Leiste darueber (Seitenleisten-Titel "Orte", Stift): GTK2 gibt allen Buttons dort den hellen Stil
+   "notebook_button" (die Leisten liegen dort in einer Toolbar). Dieselben Assets wie bei Buttons im Notebook.
+   Flache Buttons (Orte, Schliessen) bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
 .caja-pathbar button:not(.flat):not(.x):not(.y),
-.path-bar button:not(.flat):not(.x):not(.y) {
+.path-bar button:not(.flat):not(.x):not(.y),
+.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y) {
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-.caja-pathbar button:not(.flat):not(.x):not(.y):hover,
-.path-bar button:not(.flat):not(.x):not(.y):hover {
+.caja-pathbar button:not(.x):not(.y):hover,
+.path-bar button:not(.x):not(.y):hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):hover {
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
 .caja-pathbar button:not(.flat):not(.x):not(.y):focus,
-.path-bar button:not(.flat):not(.x):not(.y):focus {
+.path-bar button:not(.flat):not(.x):not(.y):focus,
+.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y):focus {
     background-image: none;
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-.caja-pathbar button:not(.flat):not(.x):not(.y):focus:hover,
-.path-bar button:not(.flat):not(.x):not(.y):focus:hover {
+.caja-pathbar button:not(.x):not(.y):focus:hover,
+.path-bar button:not(.x):not(.y):focus:hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):focus:hover {
     background-image: none;
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-.caja-pathbar button:not(.flat):not(.x):not(.y):active,
-.path-bar button:not(.flat):not(.x):not(.y):active,
-.caja-pathbar button:not(.flat):not(.x):not(.y):active:hover,
-.path-bar button:not(.flat):not(.x):not(.y):active:hover,
-.caja-pathbar button:not(.flat):not(.x):not(.y):active:focus,
-.path-bar button:not(.flat):not(.x):not(.y):active:focus,
-.caja-pathbar button:not(.flat):not(.x):not(.y):active:focus:hover,
-.path-bar button:not(.flat):not(.x):not(.y):active:focus:hover,
-.caja-pathbar button:not(.flat):not(.x):not(.y):checked,
-.path-bar button:not(.flat):not(.x):not(.y):checked,
-.caja-pathbar button:not(.flat):not(.x):not(.y):checked:hover,
-.path-bar button:not(.flat):not(.x):not(.y):checked:hover,
-.caja-pathbar button:not(.flat):not(.x):not(.y):checked:focus,
-.path-bar button:not(.flat):not(.x):not(.y):checked:focus,
-.caja-pathbar button:not(.flat):not(.x):not(.y):checked:focus:hover,
-.path-bar button:not(.flat):not(.x):not(.y):checked:focus:hover {
+.caja-pathbar button:not(.x):not(.y):active,
+.caja-pathbar button:not(.x):not(.y):active:hover,
+.caja-pathbar button:not(.x):not(.y):active:focus,
+.caja-pathbar button:not(.x):not(.y):active:focus:hover,
+.caja-pathbar button:not(.x):not(.y):checked,
+.caja-pathbar button:not(.x):not(.y):checked:hover,
+.caja-pathbar button:not(.x):not(.y):checked:focus,
+.caja-pathbar button:not(.x):not(.y):checked:focus:hover,
+.path-bar button:not(.x):not(.y):active,
+.path-bar button:not(.x):not(.y):active:hover,
+.path-bar button:not(.x):not(.y):active:focus,
+.path-bar button:not(.x):not(.y):active:focus:hover,
+.path-bar button:not(.x):not(.y):checked,
+.path-bar button:not(.x):not(.y):checked:hover,
+.path-bar button:not(.x):not(.y):checked:focus,
+.path-bar button:not(.x):not(.y):checked:focus:hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):active,
+.caja-navigation-window paned box > button:not(.x):not(.y):active:hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):active:focus,
+.caja-navigation-window paned box > button:not(.x):not(.y):active:focus:hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):checked,
+.caja-navigation-window paned box > button:not(.x):not(.y):checked:hover,
+.caja-navigation-window paned box > button:not(.x):not(.y):checked:focus,
+.caja-navigation-window paned box > button:not(.x):not(.y):checked:focus:hover {
     background-image: none;
     background-color: #e9e7e6;
     border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
 .caja-pathbar button:not(.flat):not(.x):not(.y):disabled,
-.path-bar button:not(.flat):not(.x):not(.y):disabled {
+.path-bar button:not(.flat):not(.x):not(.y):disabled,
+.caja-navigation-window paned box > button:not(.flat):not(.x):not(.y):disabled {
     background-image: none;
     background-color: #f2f1f0;
     border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
