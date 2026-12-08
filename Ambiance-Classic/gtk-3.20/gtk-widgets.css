@@ -626,8 +626,8 @@ arrow {
 }
 
 combobox arrow {
-    -gtk-icon-source: -gtk-scaled(url("assets/combo-arrows.png"),
-                                  url("assets/combo-arrows@2.png"));
+    -gtk-icon-source: -gtk-scaled(url("assets/combo-arrow.png"),
+                                  url("assets/combo-arrow@2.png"));
 }
 
 combobox arrow:disabled,
