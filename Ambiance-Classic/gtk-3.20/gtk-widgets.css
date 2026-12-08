@@ -4546,6 +4546,24 @@ spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 2px 2px 0;
 }
 
+/* Eingabefeld + Button im verbundenen Kasten (z.B. Dateiauswahl): wie GTK2 zwei getrennte Widgets, beide mit
+   eigener Kontur (der verbundene Rand ohne linke Buttonkontur ist ein 24.04-Stil) */
+.horizontal.linked entry:first-child:not(:only-child),
+.horizontal.linked entry:first-child:not(:only-child):focus {
+    border-image-width: 10px 12px 10px 12px;
+    border-radius: 8px;
+    border-width: 1px;
+    box-shadow: none;
+    margin: 0 3px 0 0;
+}
+
+.horizontal.linked entry:first-child:not(:only-child) + button:last-child {
+    border-image-width: 10px 12px 10px 12px;
+    border-radius: 8px;
+    border-width: 1px;
+    box-shadow: none;
+}
+
 /* Combobox mit Eingabefeld: Feld und Button getrennt */
 combobox box.horizontal.linked entry.combo,
 combobox box.horizontal.linked entry.combo:focus {
