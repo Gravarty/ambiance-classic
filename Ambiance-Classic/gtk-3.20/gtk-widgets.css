@@ -4894,7 +4894,7 @@ checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-
    Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 11.04) exportiert; die Mitte des border-image
    zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets).
    Flache Buttons bleiben normal unsichtbar und zeigen nur Hover/Gedrueckt. */
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo),
+notebook > stack button:not(.flat):not(.up):not(.down),
 .caja-pathbar button:not(.flat),
 .path-bar button:not(.flat),
 .caja-navigation-window paned box > button:not(.flat) {
@@ -4902,7 +4902,7 @@ notebook > stack button:not(.flat):not(.up):not(.down):not(.combo),
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.up):not(.down):not(.combo):hover,
+notebook > stack button:not(.up):not(.down):hover,
 .caja-pathbar button:hover,
 .path-bar button:hover,
 .caja-navigation-window paned box > button:hover {
@@ -4910,7 +4910,7 @@ notebook > stack button:not(.up):not(.down):not(.combo):hover,
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus,
+notebook > stack button:not(.flat):not(.up):not(.down):focus,
 .caja-pathbar button:not(.flat):focus,
 .path-bar button:not(.flat):focus,
 .caja-navigation-window paned box > button:not(.flat):focus {
@@ -4918,7 +4918,7 @@ notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus,
     background-color: #f2f1ef;
     border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.up):not(.down):not(.combo):focus:hover,
+notebook > stack button:not(.up):not(.down):focus:hover,
 .caja-pathbar button:focus:hover,
 .path-bar button:focus:hover,
 .caja-navigation-window paned box > button:focus:hover {
@@ -4926,14 +4926,14 @@ notebook > stack button:not(.up):not(.down):not(.combo):focus:hover,
     background-color: #fbfbf9;
     border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.up):not(.down):not(.combo):active,
-notebook > stack button:not(.up):not(.down):not(.combo):active:hover,
-notebook > stack button:not(.up):not(.down):not(.combo):active:focus,
-notebook > stack button:not(.up):not(.down):not(.combo):active:focus:hover,
-notebook > stack button:not(.up):not(.down):not(.combo):checked,
-notebook > stack button:not(.up):not(.down):not(.combo):checked:hover,
-notebook > stack button:not(.up):not(.down):not(.combo):checked:focus,
-notebook > stack button:not(.up):not(.down):not(.combo):checked:focus:hover,
+notebook > stack button:not(.up):not(.down):active,
+notebook > stack button:not(.up):not(.down):active:hover,
+notebook > stack button:not(.up):not(.down):active:focus,
+notebook > stack button:not(.up):not(.down):active:focus:hover,
+notebook > stack button:not(.up):not(.down):checked,
+notebook > stack button:not(.up):not(.down):checked:hover,
+notebook > stack button:not(.up):not(.down):checked:focus,
+notebook > stack button:not(.up):not(.down):checked:focus:hover,
 .caja-pathbar button:active,
 .caja-pathbar button:active:hover,
 .caja-pathbar button:active:focus,
@@ -4962,7 +4962,7 @@ notebook > stack button:not(.up):not(.down):not(.combo):checked:focus:hover,
     background-color: #e9e7e6;
     border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
-notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled,
+notebook > stack button:not(.flat):not(.up):not(.down):disabled,
 .caja-pathbar button:not(.flat):disabled,
 .path-bar button:not(.flat):disabled,
 .caja-navigation-window paned box > button:not(.flat):disabled {
