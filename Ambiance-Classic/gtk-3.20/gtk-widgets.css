@@ -4907,6 +4907,18 @@ notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked {
     background-color: #e9e7e6;
     border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
+/* gedrueckt/umgeschaltet gewinnt auch bei gleichzeitigem Hover und Fokus */
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:hover,
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:focus,
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active:focus:hover,
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:hover,
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:focus,
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked:focus:hover {
+    background-image: none;
+    background-color: #e9e7e6;
+    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+
 notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled {
     background-image: none;
     background-color: #f2f1f0;
