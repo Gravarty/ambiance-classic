@@ -383,11 +383,11 @@ window.background.mate-terminal > box.vertical > notebook > stack > box {
     border-width: 0px;
 }
 
-/* vte use hardcoded colors as upstream, ubuntu is patched */
+/* Terminalfarben wie GTK2 apps/gnome-terminal.rc (terminal_screen: base #300a24, text #ffffff) */
 window.background.mate-terminal vte-terminal {
     -TerminalScreen-background-darkness: 0.95;
-    background-color: #373633;
-    color: @dark_fg_color;
+    background-color: @terminal_bg;
+    color: #ffffff;
 }
 
 /*********
