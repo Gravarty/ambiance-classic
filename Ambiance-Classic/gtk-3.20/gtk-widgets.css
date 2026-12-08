@@ -4925,13 +4925,6 @@ notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled {
     border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
 
-/* GTK2: GtkButton::child-displacement-x/y = 1 - der Inhalt rutscht bei gedrueckt/umgeschaltet um 1px nach rechts unten.
-   GTK3 ignoriert die Style-Property; Margin und Gegen-Margin verschieben den Inhalt, ohne die Groesse zu aendern. */
-button:active:not(.titlebutton):not(.up):not(.down) > *,
-button:checked:not(.titlebutton):not(.up):not(.down) > * {
-    margin: 1px -1px -1px 1px;
-}
-
 /* Pfadleiste: GTK2 gibt den Buttons den hellen Stil "notebook_button" (Pfadleiste liegt dort in einer Toolbar).
    Dieselben Assets wie bei Buttons im Notebook. */
 .caja-pathbar button:not(.flat):not(.x):not(.y),
