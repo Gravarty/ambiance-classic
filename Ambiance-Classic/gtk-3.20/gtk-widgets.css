@@ -4799,7 +4799,13 @@ notebook > header {
     background-color: @bg_color;
 }
 
-/* 11.04: aktiver Reiter unten verschmilzt mit der Seitenflaeche (keine Linie darueber) */
+/* 11.04: aktiver Reiter verschmilzt mit der Seitenflaeche (keine Linie zwischen Reiter und Seite) */
+notebook header.top tab:checked,
+notebook header.top tab:checked:hover {
+    margin-bottom: -2px;
+    padding-bottom: 5px;
+}
+
 notebook header.bottom tab:checked,
 notebook header.bottom tab:checked:hover {
     margin-top: -2px;
