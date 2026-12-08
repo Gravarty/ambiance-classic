@@ -163,46 +163,51 @@ button.flat:disabled:backdrop {
     border-image-source: none;
 }
 
-button:checked {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (#d2d2d2),
-                                     to (#bdbdbd));
-    border-image-source: -gtk-scaled(url("assets/button-active.png"),
-                                     url("assets/button-active@2.png"));
+/* Gedrueckt/umgeschaltet: Assets aus dem echten eingedrueckten GTK2-Rendering (Murrine, Toggle aktiv); die Mitte
+   des border-image zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
+button:checked,
+button:active {
+    background-image: none;
+    background-color: #c7c7c7;
+    border-image-source: -gtk-scaled(url("assets/button-pressed.png"),
+                                     url("assets/button-pressed@2.png"));
 }
 
-button:checked:focus {
-    border-image-source: -gtk-scaled(url("assets/button-active-focused.png"),
-                                     url("assets/button-active-focused@2.png"));
+button:checked:focus,
+button:active:focus {
+    border-image-source: -gtk-scaled(url("assets/button-pressed-focused.png"),
+                                     url("assets/button-pressed-focused@2.png"));
 }
 
+/* destructive-action: Farbe kommt aus dem Hintergrund, dazu die Rand-Assets mit durchsichtiger Mitte */
 button.destructive-action:checked {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@error_bg_color, 0.80)),
                                      to (shade (@error_bg_color, 1.2)));
+    border-image-source: -gtk-scaled(url("assets/button-active.png"),
+                                     url("assets/button-active@2.png"));
+}
+
+button.destructive-action:checked:focus {
+    border-image-source: -gtk-scaled(url("assets/button-active-focused.png"),
+                                     url("assets/button-active-focused@2.png"));
 }
 
 button.destructive-action:checked:backdrop {
     background-image: none;
 }
 
-button:active {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 0.99)),
-                                     to (shade (@button_bg_color, 0.87)));
-    border-image-source: -gtk-scaled(url("assets/button-active-hover.png"),
-                                     url("assets/button-active-hover@2.png"));
-}
-
-button:active:focus {
-    border-image-source: -gtk-scaled(url("assets/button-active-focused-hover.png"),
-                                     url("assets/button-active-focused-hover@2.png"));
-}
-
 button.destructive-action:active {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@error_bg_color, 0.87)),
                                      to (shade (@error_bg_color, 1.1)));
+    border-image-source: -gtk-scaled(url("assets/button-active-hover.png"),
+                                     url("assets/button-active-hover@2.png"));
+}
+
+button.destructive-action:active:focus {
+    border-image-source: -gtk-scaled(url("assets/button-active-focused-hover.png"),
+                                     url("assets/button-active-focused-hover@2.png"));
 }
 
 button:checked:disabled,
