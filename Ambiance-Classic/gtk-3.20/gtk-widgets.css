@@ -969,9 +969,7 @@ notebook.frame {
     border: none;
 }
 
-/* XXX: this is a copy of the above; adding notebook.frame stack there didn't
- * work */
-frame border, notebook.frame > stack {
+frame border {
     border-radius: 3px;
     border-width: 1px;
     border-style: solid;
@@ -1438,8 +1436,6 @@ notebook:not(.frame) header.top { border-bottom-width: 1px; }
 notebook:not(.frame) header.right { border-left-width: 1px; }
 notebook:not(.frame) header.left { border-right-width: 1px; }
 notebook:not(.frame) header.bottom { border-top-width: 1px; }
-
-notebook.frame header.top { border-bottom: 1px solid @bg_color; }
 
 notebook header.top tab {
     border-image: -gtk-gradient (linear, left top, left bottom,
@@ -4493,13 +4489,24 @@ notebook header.top tab:checked:hover {
     background-image: linear-gradient(to bottom, #fdfdfd, #f6f6f5);
 }
 
-notebook > stack {
+notebook.frame > stack {
     background-color: #f7f6f6;
     border-style: solid;
-    border-width: 0 1px 1px 1px;
+    border-width: 1px;
     border-color: #b8b4b0;
-    border-radius: 0 0 3px 3px;
+    border-radius: 3px;
     box-shadow: inset 1px 1px #ffffff, inset -1px -1px #eeeceb;
+}
+
+/* GTK2: an der Reiterseite beginnt der Rahmen ohne Ecke (Reiter ganz links/oben) */
+notebook.frame > header.top + stack {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+notebook.frame > header.left + stack {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
 }
 
 notebook header {
