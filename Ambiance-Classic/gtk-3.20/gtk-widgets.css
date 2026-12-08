@@ -4873,3 +4873,42 @@ progressbar.vertical trough progress {
 
 /* Hover: rosa Flaeche hinter Check/Radio wie GTK2 */
 checkbutton:hover:not(:disabled), radiobutton:hover:not(:disabled) { background-color: #fce4da; border-radius: 0; }
+
+/* Buttons innerhalb eines Notebooks: GTK2 gibt ihnen den helleren Stil "notebook_button".
+   Assets aus dem Original-Murrine-Zeichencode (GTK2 Ambiance 11.04) exportiert; die Mitte des border-image
+   zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo) {
+    background-image: none;
+    background-color: #f2f1ef;
+    border-image: -gtk-scaled(url("assets/notebook-button.png"),url("assets/notebook-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):hover {
+    background-image: none;
+    background-color: #fbfbf9;
+    border-image: -gtk-scaled(url("assets/notebook-button-hover.png"),url("assets/notebook-button-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus {
+    background-image: none;
+    background-color: #f2f1ef;
+    border-image: -gtk-scaled(url("assets/notebook-button-focused.png"),url("assets/notebook-button-focused@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):focus:hover {
+    background-image: none;
+    background-color: #fbfbf9;
+    border-image: -gtk-scaled(url("assets/notebook-button-focused-hover.png"),url("assets/notebook-button-focused-hover@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):active {
+    background-image: none;
+    background-color: #e9e7e6;
+    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):checked {
+    background-image: none;
+    background-color: #e9e7e6;
+    border-image: -gtk-scaled(url("assets/notebook-button-active.png"),url("assets/notebook-button-active@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
+notebook > stack button:not(.flat):not(.up):not(.down):not(.combo):disabled {
+    background-image: none;
+    background-color: #f2f1f0;
+    border-image: -gtk-scaled(url("assets/notebook-button-disabled.png"),url("assets/notebook-button-disabled@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
+}
