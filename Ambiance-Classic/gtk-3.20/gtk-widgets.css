@@ -1180,24 +1180,6 @@ menu arrow {
     color: @dark_fg_color;
 }
 
-toolbar menu arrow,
-combobox menu arrow {
-    color: shade (@text_color, 1.85);
-}
-
-toolbar menu,
-combobox menu {
-    background-image: linear-gradient(to bottom left,
-                                      shade (@bg_color, 1.2),
-                                      shade (@bg_color, 0.97),
-                                      shade (@bg_color, 1.2));
-    background-color: transparent;
-    color: @fg_color;
-    border: none;
-    padding: 0;
-
-    box-shadow: 13px 13px 13px 6px @inactive_shadow_color;
-}
 
 menu:selected {
     background-color: @selected_bg_color;
@@ -1277,16 +1259,6 @@ menuitem {
     text-shadow: none;
 }
 
-/* Workaround for lp:949368 */
-combobox menuitem {
-    color: @fg_color;
-}
-
-combobox menuitem:hover {
-    color: @selected_fg_color;
-    text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
-}
-
 popover modelbutton:hover,
 popover menuitem:checked:hover,
 menuitem:hover,
@@ -1328,14 +1300,6 @@ menuitem:disabled,
 menuitem *:disabled {
     color: #9a978f;
     text-shadow: 0 -1px shade (@dark_bg_color, 0.6);
-}
-
-toolbar menu menuitem:disabled,
-toolbar menu menuitem *:disabled,
-combobox  menu menuitem:disabled,
-combobox  menu menuitem *:disabled {
-    color: mix (@fg_color, @bg_color, 0.5);
-    text-shadow: 0 1px shade (@bg_color, 1.14);
 }
 
 menuitem calendar,
@@ -2311,13 +2275,6 @@ menu separator {
     border-color: shade (@dark_bg_color, 0.99);
     border-bottom-color: alpha (shade (@dark_bg_color, 1.26), 0.5);
     border-right-color: alpha (shade (@dark_bg_color, 1.26), 0.5);
-}
-
-toolbar menu separator,
-combobox menu separator {
-    border-color: shade (@bg_color, 0.92);
-    border-bottom-color: alpha (shade (@bg_color, 1.26), 0.6);
-    border-right-color: alpha (shade (@bg_color, 1.26), 0.6);
 }
 
 /***********
@@ -3839,15 +3796,6 @@ menu > arrow:hover,
 .menu > arrow:hover,
 .context-menu > arrow:hover {
     background-color: shade (@dark_bg_color, 1.25);
-}
-
-toolbar menu > arrow:hover,
-toolbar .menu > arrow:hover,
-toolbar .context-menu > arrow:hover,
-combobox menu > arrow:hover,
-combobox .menu > arrow:hover,
-combobox .context-menu > arrow:hover {
-    background-color: shade (@bg_color, 0.92);
 }
 
 menu > arrow:disabled,
