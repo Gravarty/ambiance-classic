@@ -4509,6 +4509,12 @@ notebook.frame > header.left + stack {
     border-bottom-left-radius: 0;
 }
 
+/* Reiter rechts/unten: die Seite steht vor dem Header im Baum, die Position ist nicht
+   unterscheidbar; die Ecke oben links liegt in beiden Faellen auf der Gegenseite */
+notebook.frame > stack:first-child {
+    border-radius: 3px 0 0 0;
+}
+
 notebook header {
     border-color: #b8b4b0;
 }
