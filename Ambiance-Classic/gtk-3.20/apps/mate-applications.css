@@ -203,18 +203,6 @@ PanelApplet.wnck-applet .wnck-pager {
                                      to (shade (@dark_bg_color, 1.11)));
 }
 
-/* set normal menubar menu menuitem */
-.mate-panel-menu-bar menubar > menuitem > .popup.csd > menu > menuitem {
-    padding: 3px 4px 3px 4px;
-    border-width: 1px;
-}
-
-/* set Mate menu menuitem */
-.mate-panel-menu-bar menu menuitem {
-    padding: 3px 4px 3px 4px;
-    border-width: 1px;
-}
-
 /* all applets */
 .mate-panel-menu-bar #PanelApplet button,
 .mate-panel-menu-bar #PanelApplet button.flat,

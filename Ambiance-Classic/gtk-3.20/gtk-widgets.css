@@ -4184,14 +4184,20 @@ scale.horizontal trough {
     border-width: 3px 0;
 }
 
-/* 11.04 Menue: Zeilenhoehe 24, Trenner 7px, Haken/Radio/Pfeil wie Murrine */
+/* 11.04 Menue (GTK2 menu_item: xthickness 2, ythickness 3 = Padding von menuitem): Zeilenhoehe 24 ueber min-height,
+   Trenner 7px, Haken/Radio/Pfeil wie Murrine. Das Padding bleibt klein und symmetrisch, weil Pale Moon es fuer
+   die Menueleisten-Eintraege uebernimmt. */
+menu {
+    padding-top: 1px;
+}
+
 menu menuitem {
-    padding: 5px 11px 2px 5px;
+    min-height: 19px;
 }
 
 menu separator {
     min-height: 0;
-    margin-top: 3px;
+    margin-top: 2px;
     margin-bottom: 2px;
     margin-left: 0;
     margin-right: 0;
@@ -4247,17 +4253,13 @@ menu menuitem arrow.right {
     -gtk-icon-source: -gtk-scaled(url("assets/menu-arrow-1104.png"),url("assets/menu-arrow-1104@2.png"));
     min-width: 3px;
     min-height: 7px;
-    margin-right: 0;
+    margin-right: 3px;
 }
 
 menu menuitem:disabled,
 menu menuitem:disabled * {
     color: #7d7a73;
     text-shadow: 0 -1px #2c2b28;
-}
-
-menu {
-    padding: 2px 0 4px 0;
 }
 
 /* 11.04 Werkzeugleiste (GTK2 Ambiance): helle Leiste, Buttons flach; Hover/Gedrueckt/Umschalter nach gemessenem Murrine-Rendering */
