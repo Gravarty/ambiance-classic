@@ -4831,15 +4831,22 @@ radiobutton { padding-top: 1px; }
 statusbar { margin: 0 -10px 0 -10px; padding: 0; }
 statusbar label { margin-top: -3px; margin-bottom: -2px; }
 
-/* Fokus wie GTK2: gefuellte Box um das Label, kein gestrichelter Rahmen */
+/* Fokus wie GTK2: gefuellte Box um das Label, kein gestrichelter Rahmen.
+   In GTK2 aendert der Fokus das Layout nicht. Padding und negativer Margin heben sich auf,
+   dadurch ist die Label-Groesse in jedem Zustand gleich und nur die Box wird gezeichnet. */
 radiobutton:focus, checkbutton:focus { border-color: transparent; }
-radiobutton:focus label, checkbutton:focus label {
-    background-color: #f1dbd1;
-    border: 1px solid #f0936c;
+radiobutton label, checkbutton label,
+checkbutton check + label, radiobutton radio + label {
+    border: 1px solid transparent;
     border-radius: 3px;
     padding: 0 2px 1px 2px;
+    margin: 0 -2px -1px -2px;
 }
-radiobutton label, checkbutton label { border: 1px solid transparent; border-radius: 3px; }
+checkbutton label, checkbutton check + label { margin-bottom: 0; }
+radiobutton:focus label, checkbutton:focus label {
+    background-color: #f1dbd1;
+    border-color: #f0936c;
+}
 
 /* senkrechter Fortschrittsbalken wie GTK2 */
 progressbar.vertical trough {
