@@ -4797,7 +4797,9 @@ combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):hover,
 combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):checked,
 combobox box.horizontal.linked entry.combo + button.combo:not(.x):not(.y):focus {
     background-image: none;
-    background-color: #cfcfcf;
+    /* GTK3 zeichnet die Mitte des border-image nicht (fill wird ignoriert): sie ist der Hintergrund,
+       hier die Mittelpixel-Farbe des Assets */
+    background-color: #e7e7e7;
     border-image: -gtk-scaled(url("assets/combobox-entry-button.png"),url("assets/combobox-entry-button@2.png")) 10 12 10 12 fill / 10px 12px 10px 12px stretch;
 }
 
