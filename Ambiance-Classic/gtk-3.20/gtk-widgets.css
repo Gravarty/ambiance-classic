@@ -41,9 +41,8 @@ assistant .sidebar {
 button {
     padding: 5px 6px;
 
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 1.03)),
-                                     to (shade (@button_bg_color, 0.90)));
+    /* Mitte des Buttons (Murrine, GTK2 Ambiance 10.10): das border-image zeichnet die Mitte nicht */
+    background-image: linear-gradient(to bottom, #d5d5d5 33%, #c7c7c7 66%);
 
     color: @fg_color;
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
@@ -108,9 +107,7 @@ button:focus {
 }
 
 button:hover {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@button_bg_color, 1.075)),
-                                     to (shade (@button_bg_color, 0.945)));
+    background-image: linear-gradient(to bottom, #dddddd 33%, #cecece 66%);
     border-image-source: -gtk-scaled(url("assets/button-hover.png"),
                                      url("assets/button-hover@2.png"));
 }
@@ -140,9 +137,7 @@ button.destructive-action:hover:backdrop {
 }
 
 button:disabled {
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@bg_color, 0.983)),
-                                     to (shade (@bg_color, 0.942)));
+    background-image: linear-gradient(to bottom, #e9e8e8 33%, #e3e2e2 66%);
 
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
     border-image-source: -gtk-scaled(url("assets/button-disabled.png"),
