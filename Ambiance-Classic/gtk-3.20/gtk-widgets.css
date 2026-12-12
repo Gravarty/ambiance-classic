@@ -3223,14 +3223,14 @@ headerbar stackswitcher.horizontal button.text-button:first-child:checked {
     border-radius: 6px 0 0 6px;
     border-style: solid none solid solid;
     border-width: 1px 0 1px 1px;
-    padding-right: 8px;
+    padding-right: 5px;
 }
 
 headerbar stackswitcher.horizontal button.text-button:last-child:checked {
     border-style: solid solid solid none;
     border-width: 1px 1px 1px 0;
     border-radius: 0 6px 6px 0;
-    padding-left: 8px;
+    padding-left: 5px;
 }
 
 headerbar button:checked:disabled,
