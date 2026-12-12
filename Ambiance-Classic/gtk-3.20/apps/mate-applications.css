@@ -190,6 +190,7 @@ PanelApplet.wnck-applet .wnck-pager {
 .mate-panel-menu-bar menubar > menuitem {
     background-image: none;
     box-shadow: none;
+    text-shadow: none;
 }
 
 /* set selected menubar menuitem */
@@ -215,6 +216,7 @@ PanelApplet.wnck-applet .wnck-pager {
     padding: 2px;
     border-radius: 3px;
     border-image: none;
+    text-shadow: none;
 }
 
 .mate-panel-menu-bar #PanelApplet button:hover:active,
@@ -271,6 +273,7 @@ na-tray-applet {
     color: @dark_fg_color;
     padding: 3px 5px 3px 5px;
     border: 1px solid transparent;
+    text-shadow: none;
 }
 
 .mate-panel-menu-bar #PanelApplet #clock-applet-button.flat.toggle:checked,
