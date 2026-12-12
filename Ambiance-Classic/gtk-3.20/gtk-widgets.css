@@ -4416,7 +4416,9 @@ spinbutton.horizontal button:nth-child(last):disabled {
     margin: 0 3px 0 0;
 }
 
-.horizontal.linked entry:first-child:not(:only-child) + button:last-child {
+.horizontal.linked entry:first-child:not(:only-child) + button:last-child,
+.horizontal.linked entry:first-child:not(:only-child) + entry:last-child,
+.horizontal.linked entry:first-child:not(:only-child) + entry:last-child:focus {
     border-image-width: 10px 12px 10px 12px;
     border-radius: 8px;
     border-width: 1px;
