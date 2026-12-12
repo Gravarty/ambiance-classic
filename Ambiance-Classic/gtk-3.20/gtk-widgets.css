@@ -4359,6 +4359,9 @@ spinbutton.horizontal button:nth-child(last):focus,
 spinbutton.horizontal button:nth-child(last):active,
 spinbutton.horizontal button:nth-child(last):focus:active,
 spinbutton.horizontal button:nth-child(last):focus:hover,
+spinbutton.horizontal button:nth-child(last):backdrop,
+spinbutton.horizontal button:nth-child(last):backdrop:disabled,
+spinbutton.horizontal button:nth-child(last):backdrop:hover,
 spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 6px 6px 0;
     margin-right: 1px;
@@ -4395,6 +4398,9 @@ spinbutton.horizontal button:nth-child(last):focus,
 spinbutton.horizontal button:nth-child(last):active,
 spinbutton.horizontal button:nth-child(last):focus:active,
 spinbutton.horizontal button:nth-child(last):focus:hover,
+spinbutton.horizontal button:nth-child(last):backdrop,
+spinbutton.horizontal button:nth-child(last):backdrop:disabled,
+spinbutton.horizontal button:nth-child(last):backdrop:hover,
 spinbutton.horizontal button:nth-child(last):disabled {
     border-radius: 0 2px 2px 0;
 }
