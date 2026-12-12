@@ -1046,7 +1046,6 @@ colorswatch#add-color-button overlay {
 .selection-mode headerbar,
 headerbar.selection-mode {
     color: @selected_fg_color;
-    text-shadow: 0 -1px shade (@selected_bg_color, 0.7);
     border-color: shade (@selected_bg_color, 0.88);
     background-color: @selected_bg_color;
     background-image: -gtk-gradient (linear, left top, left bottom,
