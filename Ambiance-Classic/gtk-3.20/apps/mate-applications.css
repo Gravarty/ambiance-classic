@@ -242,31 +242,6 @@ PanelApplet.wnck-applet .wnck-pager {
     border-image: none;
 }
 
-/* Fensterliste: Task-Buttons wie gnome-panel.rc (Ambiance 10.10), style "panel_task_button":
-   xthickness 3, Rahmenbilder panel-button-* (Rand 1px, gedrueckt 4px) */
-wnck-tasklist button {
-    padding: 0 2px;
-    background-image: none;
-    background-color: transparent;
-    border-style: solid;
-    border-width: 1px;
-    border-radius: 0;
-    border-image: url("assets/panel-button-inactive.png") 1 1 1 1 / 1px 1px 1px 1px stretch;
-    box-shadow: none;
-    text-shadow: none;
-}
-
-wnck-tasklist button:hover {
-    border-image: url("assets/panel-button-hover.png") 1 1 1 1 / 1px 1px 1px 1px stretch;
-}
-
-wnck-tasklist button:checked,
-wnck-tasklist button:active {
-    border-width: 4px;
-    padding: 0;
-    border-image: url("assets/panel-button-active.png") 4 4 4 4 / 4px 4px 4px 4px stretch;
-}
-
 na-tray-applet {
     -NaTrayApplet-icon-padding: 1px; /*any more and outlines get cut off*/
 }
