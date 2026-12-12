@@ -50,7 +50,7 @@ button {
     text-shadow: 0 1px alpha (shade (@button_bg_color, 1.25), 0.4);
 
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 3px;
     border-image-source: -gtk-scaled(url("assets/button.png"),
                                      url("assets/button@2.png"));
 
@@ -275,7 +275,7 @@ combobox entry + box.linked button:dir(rtl) {
 combobox:first-child entry + box.linked button,
 combobox:last-child entry + box.linked button:dir(rtl) {
     border-image-width: 10px 0 10px 12px;
-    border-radius: 8px 0 0 8px;
+    border-radius: 3px 0 0 3px;
 }
 
 .linked entry:last-child,
@@ -317,7 +317,7 @@ combobox:first-child entry + box.linked button:dir(rtl) {
 .vertical.linked combobox:only-child box.linked button:dir(rtl),
 combobox:only-child entry + box.linked button:dir(rtl) {
     border-image-width: 10px 12px 10px 12px;
-    border-radius: 8px;
+    border-radius: 3px;
     border-width: 1px;
 }
 
@@ -357,7 +357,7 @@ combobox entry + box.linked button {
 .vertical.linked combobox:first-child box.linked button,
 combobox:first-child entry + box.linked button {
     border-image-width: 10px 12px 0 12px;
-    border-radius: 8px 8px 0 0;
+    border-radius: 3px 3px 0 0;
     box-shadow: none;
 }
 
@@ -430,7 +430,7 @@ headerbar .horizontal.linked button:only-child {
 .horizontal.linked button.suggested-action:first-child,
 .horizontal.linked button.destructive-action:first-child {
     border-left-width: 1px;
-    border-radius: 8px 0 0 8px;
+    border-radius: 3px 0 0 3px;
 }
 
 .horizontal.linked button.suggested-action:not(:only-child):not(:first-child):not(:last-child) {
@@ -526,7 +526,7 @@ headerbar .horizontal.linked button:only-child {
 
 .linked.vertical > button:first-child:not(:last-child) {
     border-width: 1px 1px 0 1px;
-    border-radius: 8px 8px 0 0;
+    border-radius: 3px 3px 0 0;
     border-image-width: 10px 12px 0 12px;
 }
 
