@@ -966,7 +966,9 @@ list {
 }
 
 iconview.view.cell:selected,
-iconview.view.cell:selected:focus {
+iconview.view.cell:selected:focus,
+flowbox flowboxchild:selected,
+flowbox flowboxchild:selected:focus {
     background-image: -gtk-gradient (linear, left top, left bottom,
                                      from (shade (@selected_bg_color, 1.0)),
                                      to (shade (@selected_bg_color, 0.9)));
@@ -993,6 +995,67 @@ rubberband {
 
 iconview.cell {
     background-color: transparent;
+}
+
+flowbox flowboxchild {
+    padding: 3px;
+}
+
+flowbox flowboxchild:selected {
+    color: @selected_fg_color;
+    outline-offset: -2px;
+}
+
+/* Farbwaehler: eckige Felder mit 1px Rahmen wie die GTK2-Farbfelder */
+colorswatch {
+    border-style: none;
+    border-radius: 0;
+}
+
+colorswatch overlay {
+    border: 1px solid @borders;
+    border-radius: 0;
+}
+
+colorswatch overlay:hover {
+    border-color: @dark_borders;
+}
+
+colorswatch.dark overlay {
+    color: #ffffff;
+}
+
+colorswatch.light overlay {
+    color: #000000;
+}
+
+colorswatch:disabled {
+    opacity: 0.5;
+}
+
+colorswatch#add-color-button overlay {
+    color: @fg_color;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@button_bg_color, 1.08)),
+                                     to (shade (@button_bg_color, 0.94)));
+}
+
+/* Auswahlmodus der Kopfleiste: orange wie ausgewaehlte Menueeintraege */
+.selection-mode .titlebar:not(headerbar),
+.selection-mode.titlebar:not(headerbar),
+.selection-mode headerbar,
+headerbar.selection-mode {
+    color: @selected_fg_color;
+    text-shadow: 0 -1px shade (@selected_bg_color, 0.7);
+    border-color: shade (@selected_bg_color, 0.88);
+    background-color: @selected_bg_color;
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@selected_bg_color, 1.06)),
+                                     to (shade (@selected_bg_color, 0.94)));
+}
+
+button.circular {
+    padding: 4px;
 }
 
 /***********
@@ -3397,7 +3460,9 @@ headerbar separator {
 }
 
 /* inline-toolbar */
-.inline-toolbar {
+.inline-toolbar,
+searchbar > revealer > box,
+.location-bar {
     -GtkToolbar-button-relief: normal;
 
     border-right-color: shade (@bg_color, 0.86);
@@ -3414,6 +3479,17 @@ headerbar separator {
     border-top-right-radius: 0;
     border-top-left-radius: 0;
     padding: 3px 4px 4px 4px;
+}
+
+searchbar > revealer > box,
+.location-bar {
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+}
+
+searchbar > revealer > box {
+    margin: -6px;
+    padding: 6px;
 }
 
 stack .inline-toolbar {
