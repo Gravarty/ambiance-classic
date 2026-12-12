@@ -3121,6 +3121,14 @@ headerbar button:not(.titlebutton):disabled {
     padding: 5px 6px;
 }
 
+/* GTK 3.24 Adwaita: same vertical margin for entries and buttons in a header bar */
+headerbar entry,
+headerbar spinbutton,
+headerbar button:not(.titlebutton) {
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
 headerbar button *,
 headerbar button:disabled * {
     text-shadow: 0 -1px shade (@dark_bg_color, 0.7);

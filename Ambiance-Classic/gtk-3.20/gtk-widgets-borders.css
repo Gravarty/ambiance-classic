@@ -79,6 +79,7 @@ headerbar .linked entry:focus {
     border: 1px solid @focus_color;
 }
 
+headerbar .linked entry:first-child,
 headerbar toolitem .linked entry:first-child {
    border-width: 1px 0 1px 1px;
    margin-left: 1px;
