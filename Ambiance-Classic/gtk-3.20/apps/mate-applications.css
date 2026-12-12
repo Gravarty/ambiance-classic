@@ -164,8 +164,7 @@ MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
 }
 
 /* this makes text readable with all kind of wallpapers if using a transparent panel */
-#PanelApplet label,
-.mate-panel-menu-bar menubar > menuitem {
+#PanelApplet label {
     color: @dark_fg_color;
 }
 
@@ -183,23 +182,6 @@ PanelApplet.wnck-applet .wnck-pager {
     outline-style: dotted;
     outline-offset: -1px;
     outline-color: shade (@theme_bg_color, 0.7);
-}
-
-/* main menu */
-/* set normal menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem {
-    background-image: none;
-    box-shadow: none;
-    text-shadow: none;
-}
-
-/* set selected menubar menuitem */
-.mate-panel-menu-bar menubar > menuitem:hover {
-    background-color: transparent;
-    background-clip: border-box;
-    background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (@dark_bg_color, 1.38)),
-                                     to (shade (@dark_bg_color, 1.11)));
 }
 
 /* all applets */
