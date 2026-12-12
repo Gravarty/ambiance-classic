@@ -164,11 +164,11 @@ MatePanelAppletFrameDBus > MatePanelAppletFrameDBus {
     background-position: left;
 }
 
-/* 11.10 panel text: dark 1px shadow above the glyphs */
+/* this makes text readable with all kind of wallpapers if using a transparent panel */
 #PanelApplet label,
 .mate-panel-menu-bar menubar > menuitem {
     color: @dark_fg_color;
-    text-shadow: 0 -1px shade (@dark_bg_color, 0.6);
+    text-shadow: 1px 1px alpha (#000000, 0.8);
 }
 
 /* outlines */
