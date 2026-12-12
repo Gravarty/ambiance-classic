@@ -3129,6 +3129,12 @@ headerbar button:not(.titlebutton) {
     margin-bottom: 6px;
 }
 
+/* Seitenumschalter in der Kopfleiste: Buttons ohne Zusatzabstand (der aktive hat 1px) */
+headerbar stackswitcher button:not(.titlebutton) {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
 headerbar button *,
 headerbar button:disabled * {
     text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
