@@ -4547,11 +4547,6 @@ scale.vertical {
     border-radius: 5px;
 }
 
-scale:focus {
-    background-color: #f1dbd1;
-    border-color: #f0936c;
-}
-
 scale trough,
 scale:disabled trough,
 scale.vertical trough,
