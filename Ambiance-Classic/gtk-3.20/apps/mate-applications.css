@@ -12,6 +12,11 @@
     color: @theme_fg_color;
 }
 
+/* ausgewaehlte (orange) Zeile in der Seitenleiste: weisse Schrift wie 10.10 (die Regel oben setzt sonst dunkle Schrift) */
+.caja-side-pane > notebook treeview.view:selected:focus:not(:backdrop) {
+    color: @selected_fg_color;
+}
+
 .caja-side-pane > notebook widget.view > box.vertical,
 .caja-side-pane > notebook box.vertical > scrolledwindow {
     border-color: shade (@bg_color, 0.82);
