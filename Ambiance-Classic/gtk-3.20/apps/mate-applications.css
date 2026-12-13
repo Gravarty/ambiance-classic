@@ -12,27 +12,11 @@
     color: @theme_fg_color;
 }
 
-.caja-side-pane > notebook treeview.view:selected,
-.caja-side-pane > notebook treeview.view:selected:hover {
-    background-color: shade (@theme_selected_bg_color, 1.00);
-    color: shade (@theme_selected_fg_color, 1.00);
-}
-
 .caja-side-pane > notebook widget.view > box.vertical,
 .caja-side-pane > notebook box.vertical > scrolledwindow {
     border-color: shade (@bg_color, 0.82);
     border-style: solid;
     border-width: 1px;
-}
-
-/* background-image is needed for inactiv-pane (list-view). bg color don't work here */
-.caja-notebook treeview.view:selected,
-.caja-notebook treeview.view:selected:hover {
-    background-color: @theme_selected_bg_color;
-    color: @theme_selected_fg_color;
-    background-image: linear-gradient(to bottom,
-                                      shade (@theme_selected_bg_color, 1.00),
-                                      shade (@theme_selected_bg_color, 1.00));
 }
 
 /* set height of rows in listview */
