@@ -3980,7 +3980,7 @@ undershoot {
 
 .dim-label,
 *:disabled {
-    color: shade (@bg_color, 0.6);
+    color: shade (@bg_color, 0.7);
     text-shadow: 0 1px alpha (shade (@bg_color, 1.25), 0.5);
     -gtk-icon-effect: dim;
 }
@@ -4232,6 +4232,14 @@ treeview.view:selected:focus {
     box-shadow: inset 0 1px #f9d4c5, inset 0 -1px #eb6e3c;
 }
 
+/* GTK2: ausgewaehlte Zeile in einer Liste ohne Fokus ist grau (base[ACTIVE]) */
+treeview.view:selected:not(:focus):not(:backdrop) {
+    background-image: none;
+    background-color: #dad8d5;
+    box-shadow: none;
+    color: #2a2a2a;
+}
+
 /* 11.04: Rahmen um Listen/Textfelder einheitlich */
 scrolledwindow.frame {
     border-color: #c4c1bd;
@@ -4300,7 +4308,10 @@ entry:disabled {
     color: #c5c1bd;
 }
 
-button:disabled label,
+button:disabled label {
+    color: #9c9c9c;
+}
+
 combobox:disabled button label,
 combobox:disabled cellview {
     color: #ada9a5;
