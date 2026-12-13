@@ -323,6 +323,12 @@ na-tray-applet {
     background-color: transparent;
 }
 
+/* 10.10 indicator-applet: GtkMenuItem::horizontal-padding = 0 + xthickness 0 (Panel-Style) -> Eintraege ohne eigenen Innenabstand */
+#fast-user-switch-menubar menuitem {
+    padding: 0;
+    border-width: 0;
+}
+
 /* Classic icon style */
 .mate-panel-menu-bar {
     -PanelMenuBar-icon-visible: true;
