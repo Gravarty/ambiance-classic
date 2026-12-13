@@ -324,9 +324,9 @@ na-tray-applet {
     box-shadow: none;
 }
 
-/* Abstand wie 24.04 (Yaru: menubar > menuitem) */
+/* Abstand wie Ambiance 24.04 (light-themes: .menuitem padding 3px 5px, kein Rahmen) */
 #fast-user-switch-menubar menuitem {
-    padding: 4px 8px;
+    padding: 3px 5px;
     border-width: 0;
 }
 
