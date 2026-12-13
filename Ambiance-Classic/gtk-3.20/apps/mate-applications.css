@@ -321,6 +321,7 @@ na-tray-applet {
 /* needed for a transparent panel */
 #fast-user-switch-applet > #fast-user-switch-menubar {
     background-color: transparent;
+    box-shadow: none;
 }
 
 /* 10.10 indicator-applet: horizontal-padding 0, Ambiance-Style menubar_item xthickness 2 / ythickness 3 */
