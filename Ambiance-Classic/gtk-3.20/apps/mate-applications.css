@@ -326,7 +326,7 @@ na-tray-applet {
 
 /* 10.10 indicator-applet: horizontal-padding 0, Ambiance-Style menubar_item xthickness 2 / ythickness 3 */
 #fast-user-switch-menubar menuitem {
-    padding: 3px 2px;
+    padding: 3px 4px;
     border-width: 0;
 }
 
