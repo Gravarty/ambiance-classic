@@ -324,9 +324,9 @@ na-tray-applet {
     box-shadow: none;
 }
 
-/* 10.10 indicator-applet: horizontal-padding 0, Ambiance-Style menubar_item xthickness 2 / ythickness 3 */
+/* Abstand wie 24.04 (Yaru: menubar > menuitem) */
 #fast-user-switch-menubar menuitem {
-    padding: 3px 4px;
+    padding: 4px 8px;
     border-width: 0;
 }
 
