@@ -443,6 +443,23 @@ headerbar .horizontal.linked button:only-child {
     border-radius: 0 8px 8px 0;
 }
 
+/* Buttons im Dialog-Aktionsbereich: GTK3 markiert die Gruppe als .linked, in 10.10 stehen die Buttons einzeln
+   (GTK2 button-spacing 6) */
+buttonbox.dialog-action-area.linked.horizontal button,
+buttonbox.dialog-action-area.linked.horizontal button:first-child,
+buttonbox.dialog-action-area.linked.horizontal button:last-child,
+buttonbox.dialog-action-area.linked.horizontal button:only-child {
+    border-image-width: 10px 12px 10px 12px;
+    border-radius: 3px;
+    border-width: 1px;
+    box-shadow: none;
+    background-clip: border-box;
+}
+
+buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
+    margin-left: 6px;
+}
+
 .linked.vertical > button:backdrop:not(:only-child),
 .linked.vertical > button.destructive-action:backdrop:not(:only-child),
 .linked.vertical > button:disabled:not(:only-child),
