@@ -324,10 +324,9 @@ na-tray-applet {
     box-shadow: none;
 }
 
-/* Abstand wie Ambiance 24.04 (light-themes: .menuitem padding 3px 5px, kein Rahmen) */
+/* Eintragsbreite 30px wie Ambiance 24.04 (gemessen: padding 3px 5px + 1px Rahmen) */
 #fast-user-switch-menubar menuitem {
     padding: 3px 5px;
-    border-width: 0;
 }
 
 /* Classic icon style */
