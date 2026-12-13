@@ -768,6 +768,90 @@ treeview.view header button:last-child {
     border-width: 0 0 1px 0;
 }
 
+/* Spaltenkoepfe im Notebook: "notebook_button" gilt nicht fuer Treeview-Kopfbuttons (Murrine zeichnet sie als
+   column_header). Die Notebook-Button-Regeln treffen sie per Nachfahren-Selektor, daher hier dieselben Werte wie im
+   Abschnitt "treeview header" mit hoeherer Spezifitaet. */
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat),
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover {
+    border-radius: 0;
+    border-width: 0 1px 1px 0;
+    border-image: none;
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat),
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:hover {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 1.03)),
+                                     to (shade (@bg_color, 0.97)));
+    border-image: -gtk-gradient (linear, left top, left bottom,
+                                 from (shade (@bg_color, 0.99)),
+                                 to (shade (@bg_color, 0.9))) 1;
+    box-shadow: inset -1px 0 shade (@bg_color, 1.1),
+                inset 0 -1px shade (@bg_color, 1.1);
+
+    text-shadow: 0 1px alpha (shade (@bg_color, 1.25), 0.4);
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:hover {
+    border-radius: 0;
+    border-width: 0 1px 1px 0;
+    border-image: none;
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:backdrop {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 1.01)),
+                                     to (shade (@bg_color, 0.95)));
+    border-image: -gtk-gradient (linear, left top, left bottom,
+                                 from (shade (@bg_color, 0.94)),
+                                 to (shade (@bg_color, 0.88))) 1;
+    box-shadow: inset -1px 0 shade (@bg_color, 1.03),
+                inset 0 -1px shade (@bg_color, 1.03);
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:hover,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:hover {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 1.10)),
+                                     to (shade (@bg_color, 1.04)));
+    border-image: -gtk-gradient (linear, left top, left bottom,
+                                 from (shade (@bg_color, 0.99)),
+                                 to (shade (@bg_color, 0.9))) 1;
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover:backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover:backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:hover:backdrop,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:hover:backdrop {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (shade (@bg_color, 1.08)),
+                                     to (shade (@bg_color, 1.02)));
+    border-image: -gtk-gradient (linear, left top, left bottom,
+                                 from (shade (@bg_color, 0.99)),
+                                 to (shade (@bg_color, 0.9))) 1;
+}
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):hover:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):focus:hover:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:hover:last-child,
+notebook > stack treeview.view header button:not(.up):not(.down):not(.flat):active:focus:hover:last-child {
+    border-width: 0 0 1px 0;
+}
+
 /****************
  * Content view *
  ****************/
