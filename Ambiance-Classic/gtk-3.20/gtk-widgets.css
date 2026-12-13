@@ -197,6 +197,7 @@ button:active:disabled {
 /* Standard-Button eines Dialogs: in GTK2 (Murrine) orange gefuellt. Assets aus dem Original-Murrine-Zeichencode
    exportiert; die Mitte des border-image zeichnet GTK3 nicht, sie ist der Hintergrund (Mittelpixel-Farbe des Assets). */
 button.default:not(:disabled) {
+    background-clip: padding-box; /* Hintergrund nicht unter den halbtransparenten Fokusring (sonst eckiger, kraeftiger Ring) */
     background-image: none;
     background-color: #f29974;
     border-image-source: -gtk-scaled(url("assets/button-default.png"),
@@ -453,7 +454,6 @@ buttonbox.dialog-action-area.linked.horizontal button:only-child {
     border-radius: 3px;
     border-width: 1px;
     box-shadow: none;
-    background-clip: border-box;
 }
 
 buttonbox.dialog-action-area.linked.horizontal button:not(:first-child) {
