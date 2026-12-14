@@ -2716,19 +2716,15 @@ spinbutton:hover {
     to { -gtk-icon-transform: rotate(1turn); }
 }
 
+/* GTK2 gtk_default_draw_spinner: 12 Striche (2px, fg #4c4c4c, Deckkraft i/12), ein Schritt je 1/12 s */
 spinner {
-    -gtk-icon-source: -gtk-icontheme("process-working-symbolic");
-    color: @selected_bg_color;
+    -gtk-icon-source: url("assets/spinner.svg");
     opacity: 0;
 }
 
 spinner:checked {
-    animation: spinner 1s infinite linear;
+    animation: spinner 1s steps(12, end) infinite;
     opacity: 1;
-}
-
-spinner:checked:backdrop {
-    color: @backdrop_fg_color;
 }
 
 spinner:checked:disabled {
