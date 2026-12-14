@@ -4936,3 +4936,33 @@ treeview.view .progressbar.cell:active {
     color: #ffffff;
     text-shadow: none;
 }
+
+
+/* GTK2: Check-/Radio-Zellen in Listen zeichnen keinen eigenen Hintergrund (sonst Kasten in Zeilenfarbe, die von der Zeile abweicht) */
+treeview.view check.cell,
+treeview.view check.cell:selected,
+treeview.view check.cell:selected:focus,
+treeview.view check.cell:backdrop,
+treeview.view check.cell:selected:backdrop,
+treeview.view check.cell:selected:focus:backdrop,
+treeview.view check.cell:hover,
+treeview.view check.cell:active,
+treeview.view check.cell:disabled,
+treeview.view check.cell:checked,
+treeview.view check.cell:checked:selected,
+treeview.view check.cell:checked:selected:focus,
+treeview.view radio.cell,
+treeview.view radio.cell:selected,
+treeview.view radio.cell:selected:focus,
+treeview.view radio.cell:backdrop,
+treeview.view radio.cell:selected:backdrop,
+treeview.view radio.cell:selected:focus:backdrop,
+treeview.view radio.cell:hover,
+treeview.view radio.cell:active,
+treeview.view radio.cell:disabled,
+treeview.view radio.cell:checked,
+treeview.view radio.cell:checked:selected,
+treeview.view radio.cell:checked:selected:focus {
+    background-color: transparent;
+    background-image: none;
+}
