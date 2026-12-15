@@ -4245,9 +4245,15 @@ menu menuitem arrow.right {
     margin-right: 3px;
 }
 
-menu menuitem:disabled,
+/* Ausgegraut werden die Inhalte des Eintrags; das Menuitem selbst behaelt die Menuefarbe
+   (der Ayatana-Player zeichnet sein Dreieck in der Farbe des Eintrags) */
 menu menuitem:disabled * {
     color: #232322;
+    text-shadow: 0 1px #4d4b47;
+}
+
+menu menuitem:disabled {
+    color: @dark_fg_color;
     text-shadow: 0 1px #4d4b47;
 }
 
