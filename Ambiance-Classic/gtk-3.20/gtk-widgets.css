@@ -1270,7 +1270,7 @@ toolbar headerbar menu,
 headerbar button menu,
 menu {
     background-image: none;
-    background-color: #43423e;
+    background-color: #43423f;
     border-color: #3f3f3c;
     padding: 0;
     border-width: 1px;
@@ -1446,7 +1446,7 @@ menuitem calendar .view {
 }
 
 menuitem calendar {
-    background-color: shade (@dark_bg_color, 1.3);
+    background-color: #605e58;
     background-image: none;
 }
 
@@ -1455,7 +1455,7 @@ menuitem calendar:indeterminate {
 }
 
 menuitem entry {
-    background-color: shade (@dark_bg_color, 1.3);
+    background-color: #333230;
     background-image: none;
 
     color: @dark_fg_color;
