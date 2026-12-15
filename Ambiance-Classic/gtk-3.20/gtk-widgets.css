@@ -1355,8 +1355,8 @@ menubar > menuitem:hover,
                 inset 1px 0 #565550,
                 inset -1px 0 #565550;
 
-    color: shade (@dark_fg_color, 1.1);
-    text-shadow: 0 -1px shade (@dark_bg_color, 0.7);
+    color: #ffffff;
+    text-shadow: none;
 }
 
 /************
