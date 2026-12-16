@@ -2905,36 +2905,40 @@ tooltip decoration {
     border-color: @dark_bg_color
 }
 
+/* Titelleiste wie Metacity-Theme Ambiance/Radiance 10.10: Verlauf (Anfang, Mitte, Ende), Umriss, helle Linie unter dem Rand, dunklere Linie unten */
 .titlebar:not(headerbar),
 headerbar,
 UnityDecoration .top {
     min-height: 26px;
-    border: 1px solid rgba (0, 3, 5, 0.03); /* @wm_bg_b - @wm_bg_a */
+    border: 1px solid shade (#3c3b37, 1.2);
+    border-bottom-color: shade (#3c3b37, 0.9);
     padding: 1px 6px 1px 6px;
 
-    box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px shade (@dark_bg_color, 1.6), inset 0 0 transparent;
+    box-shadow: inset 0 1px shade (#5c5b56, 1.1);
 
     background-color: transparent;
     background-clip: border-box;
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (@wm_bg_a), to (@wm_bg_b));
+                                     from (#5c5b56),
+                                     color-stop (0.5, #3c3b37),
+                                     to (#3c3b37));
 
-    color: @wm_title;
+    color: #dfdbd2;
     text-shadow: 1px 0 #333, -1px 0 #333, 0 1px #333, 0 -1px #333;
 }
 
 .titlebar:not(headerbar):backdrop,
 headerbar:backdrop,
 UnityDecoration .top:backdrop {
-    border: 1px solid rgba (14, 13, 0, 0.03); /* @dark_bg_color - shade (#474642, 0.92) */;
+    border-color: shade (#3c3b37, 1.16);
+    border-bottom-color: shade (#3c3b37, 0.9);
     background-color: transparent;
     background-clip: border-box;
     background-image: -gtk-gradient (linear, left top, left bottom,
-                                     from (shade (#474642, 0.92)),
-                                     to (@dark_bg_color));
-    box-shadow: inset 0 0 transparent, inset 0 0 transparent,
-                inset 0 1px #474642, inset 0 0 transparent;
+                                     from (#4b4a46),
+                                     color-stop (0.5, #3c3b37),
+                                     to (#3c3b37));
+    box-shadow: inset 0 1px shade (#494844, 1.14);
     color: #807d78;
 }
 
@@ -2965,7 +2969,17 @@ window.csd:not(.tiled):not(.maximized):not(.fullscreen):not(.solid-csd) stack he
     border-radius: 0;
     border-image: none;
     border: none;
-    box-shadow: none;
+    box-shadow: inset 0 1px shade (#5c5b56, 1.1), inset 0 -1px shade (#3c3b37, 0.94);
+}
+
+.maximized .titlebar:backdrop,
+.tiled .titlebar:backdrop,
+.fullscreen .titlebar:backdrop {
+    background-image: -gtk-gradient (linear, left top, left bottom,
+                                     from (#494844),
+                                     color-stop (0.5, #3c3b37),
+                                     to (#3c3b37));
+    box-shadow: inset 0 1px shade (#494844, 1.1), inset 0 -1px shade (#3c3b37, 0.94);
 }
 
 .background.maximized headerbar:not(.toolbar-mode) {
@@ -3131,8 +3145,6 @@ window.csd > .titlebar:not(headerbar) {
     color: @backdrop_fg_color;
 }
 
-.maximized .titlebar:not(headerbar),
-.maximized headerbar,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar),
 .titlebar.toolbar-mode {
@@ -3161,8 +3173,6 @@ window.csd > .titlebar:not(headerbar) {
 }
 
 
-.maximized .titlebar:not(headerbar):backdrop,
-.maximized headerbar:backdrop,
 /* Workaround for LP: #1689239, selects headerbars used as toolbar in Unity */
 :not(.titlebar):not(stack) > headerbar:not(.titlebar):backdrop,
 .titlebar.toolbar-mode:backdrop {
