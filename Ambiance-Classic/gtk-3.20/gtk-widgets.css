@@ -1263,14 +1263,14 @@ headerbar button menu,
 menu {
     background-image: none;
     background-color: #43423f;
-    border-color: #3f3f3c;
+    border-color: #40403d #3f3f3b #42413f #3e3e3b;
     padding: 0;
     border-width: 1px;
     border-style: solid;
 
     color: @dark_fg_color;
 
-    margin: 1px;
+    margin: 0;
 }
 
 menu arrow {
@@ -1390,8 +1390,8 @@ menu menuitem:hover {
                                  from (#ca5f34),
                                  to (#b35732)) 1;
     border-image-width: 1px;
-    box-shadow: inset 1px 0 shade (@selected_bg_color, 1.02),
-                inset -1px 0 shade (@selected_bg_color, 1.02),
+    box-shadow: inset 1px 0 #f98a5d,
+                inset -1px 0 #f98a5d,
                 inset 0 1px #fd9972,
                 inset 0 -1px #f17948;
 
@@ -4005,8 +4005,6 @@ scale.horizontal trough {
 menu {
     padding-top: 0;
     padding-bottom: 0;
-    border-top-width: 0;
-    border-bottom-width: 0;
 }
 
 menu menuitem {
