@@ -119,3 +119,5 @@
     border-width: 0;
     background-image: linear-gradient(to bottom, transparent 2px, #3c3b39 2px, #3c3b39 3px, #484744 3px, #484744 4px, transparent 4px);
 }
+
+#MozillaGtkWidget scrollbar button { min-width: 1px; min-height: 1px; }
