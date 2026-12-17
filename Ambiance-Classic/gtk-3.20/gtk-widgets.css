@@ -1306,12 +1306,12 @@ menubar,
     background-color: #3c3b37;
     background-image: none;
     border-width: 0;
-    padding: 1px 0;
+    padding: 0;
     box-shadow: inset 1px 0 #403e3a, inset -1px 0 #403e3a, inset 0 1px #403e3a, inset 0 -1px #353431;
 
     color: @dark_fg_color;
     text-shadow: 0 -1px shade (@dark_bg_color, 0.6);
-    min-height: 24px;
+    min-height: 26px;
 }
 
 menubar:backdrop,
