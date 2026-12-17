@@ -1306,7 +1306,7 @@ menubar,
     background-color: #3c3b37;
     background-image: none;
     border-width: 0;
-    padding: 1px;
+    padding: 1px 0;
     box-shadow: inset 1px 0 #403e3a, inset -1px 0 #403e3a, inset 0 1px #403e3a, inset 0 -1px #353431;
 
     color: @dark_fg_color;
